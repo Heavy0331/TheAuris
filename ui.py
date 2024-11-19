@@ -12,7 +12,6 @@ class App(tk.Frame):
         window_frame = tk.Frame(master)
         window_frame.pack(padx=10)
 
-
         output_field = tk.Label(text="")
         output_field.pack(padx=10)
 
@@ -23,6 +22,7 @@ class App(tk.Frame):
         def set_label_text(text: str, label: tk.Label):
             label.config(text=text)
 
-
-        lookup_button = tk.Button(text='Lookup Survivor Info', command=lambda: set_label_text(data.show_info(character_box_input.get()), output_field))
+        lookup_button = tk.Button(text='Lookup Survivor Info',
+                                  command=lambda: set_label_text(data.get_perks(character_box_input.get()),
+                                                                 output_field))
         lookup_button.pack(padx=10)
