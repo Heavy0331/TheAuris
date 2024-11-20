@@ -5,26 +5,44 @@ import pandas as pd
 survivor_perks = pd.read_excel('data/Perks.xlsx', sheet_name='Survivor Perks')
 killer_perks = pd.read_excel("data/Perks.xlsx", sheet_name='Killer Perks')
 
-name_and_description = survivor_perks.set_index('Name')['Description'].to_dict()
 
-
-def get_perks(name: str) -> dict[str, list[str]]:
+# take in the name of a character and return a dictionary containing the character's name and a list of their perks
+def get_unique_perks(name: str) -> dict[str: list[str], str: str]:
     perk_list = []
+    result_dict = {
+        name: perk_list,
+        'alignment': ''
+    }
 
     # Assuming 'survivor_perks' and 'killer_perks' are predefined DataFrames
     try:
         # Try Survivor perks first
-        for perk_index, perk in survivor_perks.iterrows():
+        for _, perk in survivor_perks.iterrows():
             if name == perk['Associated Character']:
                 perk_list.append(perk['Name'])
+                result_dict['alignment'] = 'Survivor'
 
         # If no survivor perks found, try Killer perks
         if not perk_list:
-            for perk_index, perk in killer_perks.iterrows():
+            for _, perk in killer_perks.iterrows():
                 if name == perk['Associated Character']:
                     perk_list.append(perk['Name'])
+                    result_dict['alignment'] = 'Killer'
 
     except KeyError as e:
         print(f"KeyError: {e}. Make sure the DataFrames have the expected columns.")
 
-    return {name: perk_list}
+    return result_dict
+
+
+# take in the name of a perk and return the description of the perk
+def get_perk_description(perk_name: str) -> dict[str: str]:
+    try:
+        for _, perk in survivor_perks.iterrows():
+            if perk_name == perk['Name']:
+                return {
+                    perk_name: perk['Description']
+                }
+    except KeyError:
+        print(f'[debug] Failed to retrieve perk info for {perk_name}')
+
