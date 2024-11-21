@@ -45,4 +45,3 @@ def get_perk_description(perk_name: str) -> dict[str: str]:
                 }
     except KeyError:
         print(f'[debug] Failed to retrieve perk info for {perk_name}')
-
