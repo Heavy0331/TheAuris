@@ -37,7 +37,7 @@ def get_unique_perks(name: str) -> Dict[str, Union[List[str], str]]:
 
 
 # take in the name of a perk and return the description of the perk
-def get_perk_description(perk_name: str) -> dict[str: str]:
+def get_perk_description(perk_name: str) -> Dict[str: str]:
     try:
         for _, perk in survivor_perks.iterrows():
             if perk_name == perk['Name']:
