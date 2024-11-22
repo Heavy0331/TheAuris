@@ -7,30 +7,87 @@ class App(tk.Frame):
         super().__init__(master)
         self.pack()
 
-        master.title = f'The Observer v0.0.1-alpha'
+        # Set window title
+        master.title("The Observer v0.0.1-alpha")
 
-        window_frame = tk.Frame(master)
-        window_frame.pack(padx=10)
+        # Header
+        header_label = tk.Label(
+            master,
+            text="The Observer",
+            font=("Helvetica", 16, "bold"),
+            pady=10
+        )
+        header_label.pack()
 
-        output_field = tk.Label(text="Enter a character name")
-        output_field.pack(padx=10)
+        # Character Info Frame
+        character_frame = tk.Frame(master)
+        character_frame.pack(pady=10)
 
-        character_infobox_var = tk.StringVar()
-        character_infobox = tk.Label(self, textvariable=character_infobox_var)
-        character_infobox.pack(padx=20)
+        # Character Info Widgets
+        output_title_label = tk.Label(character_frame, text="Enter a character name:")
+        output_title_label.grid(row=0, column=0, columnspan=2, pady=5)
 
-        character_input = tk.Entry()
-        character_input.pack(padx=10)
+        character_input = tk.Entry(character_frame)
+        character_input.grid(row=1, column=0, columnspan=2, pady=5)
 
-        def set_text():
+        character_infobox = tk.Label(
+            character_frame,
+            text="",
+            wraplength=400,
+            justify="left"
+        )
+        character_infobox.grid(row=2, column=0, columnspan=2, pady=10)
+
+        def character_perk_info():
             name = character_input.get()
             try:
                 result = data.get_unique_perks(name)
-                output_field.config(text=f"{name} is a {result['alignment']} with the perks {result[name][0]}, "
-                                         f"{result[name][1]}, and {result[name][2]}.")
+                character_infobox.config(
+                    text=f"{name} is a {result['alignment']} with the perks: "
+                         f"{result[name][0]}, {result[name][1]}, and {result[name][2]}.")
+
             except IndexError:
-                output_field.config(text=f'Unknown character: {name}')
+                character_infobox.config(text=f'Unknown character: {name}')
 
-        lookup_button = tk.Button(text='Lookup Character Info', command=set_text)
+        info_lookup_button = tk.Button(
+            character_frame,
+            text="Get Character Perks",
+            command=character_perk_info
+        )
+        info_lookup_button.grid(row=3, column=0, columnspan=2, pady=10)
 
-        lookup_button.pack(padx=10)
+        # Perk Info Frame
+        perk_frame = tk.Frame(master)
+        perk_frame.pack(pady=10)
+
+        # Perk Info Widgets
+        perk_name_label = tk.Label(perk_frame, text="Enter a perk name:")
+        perk_name_label.grid(row=0, column=0, pady=5)
+
+        perk_name_entry = tk.Entry(perk_frame)
+        perk_name_entry.grid(row=1, column=0, pady=5)
+
+        perk_description_infobox = tk.Label(
+            perk_frame,
+            text="",
+            wraplength=400,
+            justify="left"
+        )
+        perk_description_infobox.grid(row=2, column=0, pady=10)
+
+        def perk_description_info():
+            perk_name = perk_name_entry.get()
+            try:
+                result = data.get_perk_description(perk_name)
+                perk_description_infobox.config(
+                    text=f"{perk_name} has the following effects: {result[perk_name]}"
+                )
+            except Exception as e:
+                perk_description_infobox.config(text=f"Error: {str(e)}")
+
+        perk_description_button = tk.Button(
+            perk_frame,
+            text="Get Perk Description",
+            command=perk_description_info
+        )
+        perk_description_button.grid(row=3, column=0, pady=10)
