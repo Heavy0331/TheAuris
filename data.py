@@ -1,13 +1,14 @@
 # this file contains all the relevant functions related to data processing and data handling
 # also contains some variables related to the data sources
 import pandas as pd
+from typing import Dict, Union, List
 
 survivor_perks = pd.read_excel('data/Perks.xlsx', sheet_name='Survivor Perks')
 killer_perks = pd.read_excel("data/Perks.xlsx", sheet_name='Killer Perks')
 
 
 # take in the name of a character and return a dictionary containing the character's name and a list of their perks
-def get_unique_perks(name: str) -> dict[str: list[str], str: str]:
+def get_unique_perks(name: str) -> Dict[str, Union[List[str], str]]:
     perk_list = []
     result_dict = {
         name: perk_list,
