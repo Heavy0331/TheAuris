@@ -12,7 +12,7 @@ def get_unique_perks(name: str) -> Dict[str, Union[List[str], str]]:
     perk_list = []
     result_dict = {
         name: perk_list,
-        'alignment': ''
+        'alignment': None
     }
 
     # Assuming 'survivor_perks' and 'killer_perks' are predefined DataFrames
@@ -31,13 +31,18 @@ def get_unique_perks(name: str) -> Dict[str, Union[List[str], str]]:
                     result_dict['alignment'] = 'Killer'
 
     except KeyError as e:
-        print(f"KeyError: {e}. Make sure the DataFrames have the expected columns.")
+        print(f"KeyError: {e}.")
+    except Exception as e:
+        print(f"Unhandled error: {e}")
+
+    # debugging :D
+    print(f"Returned: {result_dict}")
 
     return result_dict
 
 
 # take in the name of a perk and return the description of the perk
-def get_perk_description(perk_name: str) -> dict[str: str]:
+def get_perk_description(perk_name: str) -> Dict[str, str]:
     try:
         for _, perk in survivor_perks.iterrows():
             if perk_name == perk['Name']:
@@ -46,3 +51,13 @@ def get_perk_description(perk_name: str) -> dict[str: str]:
                 }
     except KeyError:
         print(f'[debug] Failed to retrieve perk info for {perk_name}')
+
+
+# get a dictionary containing character data and return the descriptions for each perk
+def character_data_to_desc(character_data):
+    try:
+        for i in range(3):
+            for perk_name in character_data.values[i]:
+                print(get_perk_description(perk_name)) # TODO: create a list of descriptions
+    except Exception as e:
+        print(f"Unhandled exception {e}")
