@@ -1,14 +1,14 @@
 # this file contains all the relevant functions related to data processing and data handling
 # also contains some variables related to the data sources
 import pandas as pd
-from typing import Dict, Union, List
 
 survivor_perks = pd.read_excel('data/Perks.xlsx', sheet_name='Survivor Perks')
 killer_perks = pd.read_excel("data/Perks.xlsx", sheet_name='Killer Perks')
+status_effects = pd.read_excel('data/Status Effects.xlsx')
 
 
 # take in the name of a character and return a dictionary containing the character's name and a list of their perks
-def get_unique_perks(name: str) -> Dict[str, Union[List[str], str]]:
+def get_unique_perks(name, debug=False):
     perk_list = []
     result_dict = {
         name: perk_list,
@@ -36,18 +36,22 @@ def get_unique_perks(name: str) -> Dict[str, Union[List[str], str]]:
         print(f"Unhandled error: {e}")
 
     # debugging :D
-    print(f"Returned: {result_dict}")
+    if debug:
+        print(f"Returned: {result_dict}")
 
     return result_dict
 
 
 # take in the name of a perk and return the description of the perk
-def get_perk_description(perk_name: str) -> Dict[str, str]:
+def get_perk_description(perk_name):
     try:
+        context = []
         for _, perk in survivor_perks.iterrows():
-            if perk_name == perk['Name']:
+            if perk_name == perk.Name:
                 return {
-                    perk_name: perk['Description']
+                    perk_name: perk.Description,
+                    "Uniqueness": 'Unique',
+                    "Context": context # TODO: work on adding context for status effects
                 }
     except KeyError:
         print(f'[debug] Failed to retrieve perk info for {perk_name}')
@@ -58,6 +62,6 @@ def character_data_to_desc(character_data):
     try:
         for i in range(3):
             for perk_name in character_data.values[i]:
-                print(get_perk_description(perk_name)) # TODO: create a list of descriptions
+                print(get_perk_description(perk_name))  # TODO: create a list of descriptions
     except Exception as e:
         print(f"Unhandled exception {e}")
