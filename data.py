@@ -50,7 +50,7 @@ def get_perk_description(perk_name):
             if perk_name == perk.Name:
                 return {
                     perk_name: perk.Description,
-                    "Uniqueness": 'Unique',
+                    "Uniqueness": 'Unique', # TODO: implement a way to differentiate between unique and generic perks
                     "Context": context # TODO: work on adding context for status effects
                 }
     except KeyError:
