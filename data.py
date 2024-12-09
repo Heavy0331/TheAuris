@@ -60,8 +60,10 @@ def get_perk_description(perk_name):
 # get a dictionary containing character data and return the descriptions for each perk
 def character_data_to_desc(character_data):
     try:
+        perk_descriptions = []
         for i in range(3):
             for perk_name in character_data.values[i]:
-                print(get_perk_description(perk_name))  # TODO: create a list of descriptions
+                perk_descriptions.append[get_perk_description(perk_name)] # TODO: create a list of descriptions
     except Exception as e:
         print(f"Unhandled exception {e}")
+    return perk_descriptions
