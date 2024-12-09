@@ -26,7 +26,7 @@ class TestGetInfo(unittest.TestCase):
                                            'trial. Reduce the maximum required generator charges of all remaining '
                                            'generators by 8/9/10. Completing the Invocation disables that perk for '
                                            'all Survivors.',
-            'Uniqueness': 'Unique',
+            'Uniqueness': 'unique',
             'Context': []
 
         }
@@ -34,15 +34,13 @@ class TestGetInfo(unittest.TestCase):
 
     def test_generic_survivor_perk(self):
         actual_output = data.get_perk_description('Resilience')
-        expected_output = {
-            'Resilience': 'You are motivated in dire situations. '
-                          'Grants 3/6/9% additional speed when repairing, sabotaging, healing, unhooking,'
-                          'vaulting, cleansing or blessing a Totem, opening exit gates, and unlocking '
-                          'while injured.',
-            'Uniqueness': 'Unique',
-            'Context': []
-        }
-        self.assertEqual(actual_output, expected_output)
+        expected_output = {'Context': [],
+         'Resilience': 'You are motivated in dire situations. Grants 3/6/9% additional '
+                       'speed when repairing, sabotaging, healing, unhooking, '
+                       'vaulting, cleansing or blessing a Totem, opening exit gates, '
+                       'and unlocking while injured.',
+         'Uniqueness': 'unique'}
+        self.assertEqual(expected_output, actual_output)
 
     def test_get_unique_killer_perks(self):
         # test behavior with a unique Killer perk
@@ -55,8 +53,15 @@ class TestGetInfo(unittest.TestCase):
 
     def test_generic_killer_perk(self):
         actual_output = data.get_perk_description('Insidious')
-        expected_output = 'Insidious is a Killer perk'
-        self.assertEqual(actual_output, expected_output)
+        expected_output = {
+            'Context': [],
+             'Insidious': 'Unlocks the stealth ability. Standing still for 4/3/2 seconds '
+                          'grants you the Undetectable status effect until you move or act '
+                          "again. Undetectable hides the Killer's aura, Terror Radius, and "
+                          'Red Stain.',
+             'Uniqueness': 'unique'
+        }
+        self.assertEqual(expected_output, actual_output)
 
 
 if __name__ == '__main__':
