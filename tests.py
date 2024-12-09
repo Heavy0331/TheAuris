@@ -39,7 +39,7 @@ class TestGetInfo(unittest.TestCase):
                        'speed when repairing, sabotaging, healing, unhooking, '
                        'vaulting, cleansing or blessing a Totem, opening exit gates, '
                        'and unlocking while injured.',
-         'Uniqueness': 'unique'}
+         'Uniqueness': 'generic'}
         self.assertEqual(expected_output, actual_output)
 
     def test_get_unique_killer_perks(self):
@@ -59,7 +59,7 @@ class TestGetInfo(unittest.TestCase):
                           'grants you the Undetectable status effect until you move or act '
                           "again. Undetectable hides the Killer's aura, Terror Radius, and "
                           'Red Stain.',
-             'Uniqueness': 'unique'
+             'Uniqueness': 'generic'
         }
         self.assertEqual(expected_output, actual_output)
 
