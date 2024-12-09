@@ -1,6 +1,7 @@
 # this file contains all the relevant functions related to data processing and data handling
 # also contains some variables related to the data sources
 import pandas as pd
+import unicodedata
 
 survivor_perks = pd.read_excel('data/Perks.xlsx', sheet_name='Survivor Perks')
 killer_perks = pd.read_excel("data/Perks.xlsx", sheet_name='Killer Perks')
@@ -46,13 +47,34 @@ def get_unique_perks(name, debug=False):
 def get_perk_description(perk_name):
     try:
         context = []
+        uniqueness = None
+
+        # look in Survivor perks
         for _, perk in survivor_perks.iterrows():
             if perk_name == perk.Name:
+                # check if the perk is unique or not
+                if perk['Associated Character'] is None:
+                    uniqueness = 'generic'
+                else:
+                    uniqueness = 'unique'
                 return {
-                    perk_name: perk.Description,
-                    "Uniqueness": 'Unique', # TODO: implement a way to differentiate between unique and generic perks
+                    perk_name: unicodedata.normalize("NFKD", perk.Description),
+                    "Uniqueness": uniqueness, # TODO: implement a way to differentiate between unique and generic perks
                     "Context": context # TODO: work on adding context for status effects
                 }
+        # look in Killer perks next
+        for _, perk in killer_perks.iterrows():
+            if perk_name == perk.Name:
+                if perk['Associated Character'] == 'NaN':
+                    uniqueness = 'generic'
+                else:
+                    uniqueness = 'unique'
+                return {
+                    perk_name: unicodedata.normalize("NFKD", perk.Description),
+                    "Uniqueness": uniqueness,
+                    "Context": context
+                }
+
     except KeyError:
         print(f'[debug] Failed to retrieve perk info for {perk_name}')
 
