@@ -14,7 +14,7 @@ class TestGetInfo(unittest.TestCase):
         self.assertEqual(expected_output, actual_output)
 
     def test_survivor_perk_desc(self):
-        # TODO: add uniqueness and context attributes -- THIS TEST WILL FAIL UNTIL THIS IS FIXED
+        # TODO: implement uniqueness and context attributes -- THIS TEST WILL FAIL UNTIL THIS IS FIXED
         actual_output = data.get_perk_description('Invocation: Weaving Spiders')
         expected_output = {
             'Invocation: Weaving Spiders': 'When in the basement near the circle, press the Ability Button 1 to begin '
@@ -39,7 +39,7 @@ class TestGetInfo(unittest.TestCase):
                           'Grants 3/6/9% additional speed when repairing, sabotaging, healing, unhooking,'
                           'vaulting, cleansing or blessing a Totem, opening exit gates, and unlocking '
                           'while injured.',
-            'Uniqueness': 'Unique', # TODO: Change this to 'Generic' once the differentiation is implemented
+            'Uniqueness': 'Unique',
             'Context': []
         }
         self.assertEqual(actual_output, expected_output)
