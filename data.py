@@ -53,7 +53,7 @@ def get_perk_description(perk_name):
         for _, perk in survivor_perks.iterrows():
             if perk_name == perk.Name:
                 # check if the perk is unique or not
-                if perk['Associated Character'] is None:
+                if pd.isna(perk['Associated Character']):
                     uniqueness = 'generic'
                 else:
                     uniqueness = 'unique'
@@ -65,7 +65,7 @@ def get_perk_description(perk_name):
         # look in Killer perks next
         for _, perk in killer_perks.iterrows():
             if perk_name == perk.Name:
-                if perk['Associated Character'] == 'NaN':
+                if pd.isna(perk['Associated Character']):
                     uniqueness = 'generic'
                 else:
                     uniqueness = 'unique'
