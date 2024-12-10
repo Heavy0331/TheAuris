@@ -59,7 +59,7 @@ def get_perk_description(perk_name):
                     uniqueness = 'unique'
                 return {
                     perk_name: unicodedata.normalize("NFKD", perk.Description),
-                    "Uniqueness": uniqueness, # TODO: implement a way to differentiate between unique and generic perks
+                    "Uniqueness": uniqueness,
                     "Context": context # TODO: work on adding context for status effects
                 }
         # look in Killer perks next
@@ -80,12 +80,13 @@ def get_perk_description(perk_name):
 
 
 # get a dictionary containing character data and return the descriptions for each perk
+# TODO: fix this mess
 def character_data_to_desc(character_data):
     try:
         perk_descriptions = []
         for i in range(3):
             for perk_name in character_data.values[i]:
-                perk_descriptions.append[get_perk_description(perk_name)] # TODO: create a list of descriptions
+                perk_descriptions.append[get_perk_description(perk_name)]
     except Exception as e:
         print(f"Unhandled exception {e}")
     return perk_descriptions
