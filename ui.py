@@ -81,11 +81,13 @@ class App(tk.Frame):
                 result = data.get_perk_description(perk_name)
                 if result['Context'] is None:
                     perk_description_infobox.config(
-                        text=f"{perk_name} is a {result['Uniqueness']} perk that has the following effects: {result[perk_name]}"
+                        text=f"{perk_name} is a {result['Uniqueness']} "
+                             f"perk that has the following effects: {result[perk_name]}"
                     )
                 else:
                     perk_description_infobox.config(
-                        text=f"{perk_name} is a {result['Uniqueness']} perk that has the following effects: {result[perk_name]}."
+                        text=f"{perk_name} is a {result['Uniqueness']} "
+                             f"perk that has the following effects: {result[perk_name]}."
                              f"Additional Context: {result['Context']}"
                     )
             except Exception as e:

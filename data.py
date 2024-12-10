@@ -47,7 +47,6 @@ def get_unique_perks(name, debug=False):
 def get_perk_description(perk_name):
     try:
         context = []
-        uniqueness = None
 
         # look in Survivor perks
         for _, perk in survivor_perks.iterrows():
@@ -82,11 +81,11 @@ def get_perk_description(perk_name):
 # get a dictionary containing character data and return the descriptions for each perk
 # TODO: fix this mess
 def character_data_to_desc(character_data):
+    perk_descriptions = []
     try:
-        perk_descriptions = []
         for i in range(3):
-            for perk_name in character_data.values[i]:
-                perk_descriptions.append[get_perk_description(perk_name)]
+            for _ in character_data.values[i]:
+                perk_descriptions.append(get_perk_description(character_data.get('perk_name')))
     except Exception as e:
         print(f"Unhandled exception {e}")
     return perk_descriptions
