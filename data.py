@@ -9,7 +9,7 @@ status_effects = pd.read_excel('data/Status Effects.xlsx')
 
 
 # take in the name of a character and return a dictionary containing the character's name and a list of their perks
-def get_unique_perks(name, debug=False):
+def get_character_perks(name, debug=False):
     perk_list = []
     result_dict = {
         name: perk_list,
@@ -36,17 +36,19 @@ def get_unique_perks(name, debug=False):
     except Exception as e:
         print(f"Unhandled error: {e}")
 
-    # debugging :D
+    # debugging statement
     if debug:
         print(f"Returned: {result_dict}")
 
     return result_dict
 
 
-# take in the name of a perk and return the description of the perk
-def get_perk_description(perk_name):
+# take in the name of a perk and return the description of the perk along with context relating to any status effects
+# mentioned by the perk's description
+def get_perk_description(perk_name, debug=False):
+
     try:
-        context = []
+        context_list = []
 
         # look in Survivor perks
         for _, perk in survivor_perks.iterrows():
@@ -56,10 +58,17 @@ def get_perk_description(perk_name):
                     uniqueness = 'generic'
                 else:
                     uniqueness = 'unique'
+
+                # check if the perk's description mentions any known status effects
+                # TODO: actually append things to the list
+                for i in status_effects.get('Name').tolist():
+                    if i in perk.Description.lower():
+                        context_list.append(status_effects.get('Description'))
+
                 return {
-                    perk_name: unicodedata.normalize("NFKD", perk.Description),
+                    "Description": unicodedata.normalize("NFKD", perk.Description),
                     "Uniqueness": uniqueness,
-                    "Context": context  # TODO: work on adding context for status effects
+                    "Context": context_list  # TODO: work on adding context for status effects
                 }
         # look in Killer perks next
         for _, perk in killer_perks.iterrows():
@@ -69,23 +78,10 @@ def get_perk_description(perk_name):
                 else:
                     uniqueness = 'unique'
                 return {
-                    perk_name: unicodedata.normalize("NFKD", perk.Description),
+                    "Description": unicodedata.normalize("NFKD", perk.Description),
                     "Uniqueness": uniqueness,
-                    "Context": context
+                    "Context": context_list
                 }
 
     except KeyError:
         print(f'[debug] Failed to retrieve perk info for {perk_name}')
-
-
-# get a dictionary containing character data and return the descriptions for each perk
-# TODO: fix this mess
-def character_data_to_desc(character_data):
-    perk_descriptions = []
-    try:
-        for i in range(3):
-            for _ in character_data.values[i]:
-                perk_descriptions.append(get_perk_description(character_data.get('perk_name')))
-    except Exception as e:
-        print(f"Unhandled exception {e}")
-    return perk_descriptions
