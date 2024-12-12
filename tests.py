@@ -37,9 +37,9 @@ class TestGetInfo(unittest.TestCase):
         expected_output = {
             'Context': [],
             'Resilience': 'You are motivated in dire situations. Grants 3/6/9% additional '
-                       'speed when repairing, sabotaging, healing, unhooking, '
-                       'vaulting, cleansing or blessing a Totem, opening exit gates, '
-                       'and unlocking while injured.',
+                          'speed when repairing, sabotaging, healing, unhooking, '
+                          'vaulting, cleansing or blessing a Totem, opening exit gates, '
+                          'and unlocking while injured.',
             'Uniqueness': 'generic'
         }
         self.assertEqual(expected_output, actual_output)
