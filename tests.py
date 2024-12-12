@@ -34,12 +34,14 @@ class TestGetInfo(unittest.TestCase):
 
     def test_generic_survivor_perk(self):
         actual_output = data.get_perk_description('Resilience')
-        expected_output = {'Context': [],
-         'Resilience': 'You are motivated in dire situations. Grants 3/6/9% additional '
+        expected_output = {
+            'Context': [],
+            'Resilience': 'You are motivated in dire situations. Grants 3/6/9% additional '
                        'speed when repairing, sabotaging, healing, unhooking, '
                        'vaulting, cleansing or blessing a Totem, opening exit gates, '
                        'and unlocking while injured.',
-         'Uniqueness': 'generic'}
+            'Uniqueness': 'generic'
+        }
         self.assertEqual(expected_output, actual_output)
 
     def test_get_unique_killer_perks(self):
@@ -54,7 +56,7 @@ class TestGetInfo(unittest.TestCase):
     def test_generic_killer_perk(self):
         actual_output = data.get_perk_description('Insidious')
         expected_output = {
-            'Context': [],
+             'Context': [],
              'Insidious': 'Unlocks the stealth ability. Standing still for 4/3/2 seconds '
                           'grants you the Undetectable status effect until you move or act '
                           "again. Undetectable hides the Killer's aura, Terror Radius, and "

@@ -59,7 +59,7 @@ def get_perk_description(perk_name):
                 return {
                     perk_name: unicodedata.normalize("NFKD", perk.Description),
                     "Uniqueness": uniqueness,
-                    "Context": context # TODO: work on adding context for status effects
+                    "Context": context  # TODO: work on adding context for status effects
                 }
         # look in Killer perks next
         for _, perk in killer_perks.iterrows():

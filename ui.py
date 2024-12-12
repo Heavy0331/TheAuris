@@ -8,7 +8,7 @@ class App(tk.Frame):
         self.pack()
 
         # Set window title
-        master.title("The Observer v0.0.1-alpha")
+        self.master.title("The Observer v0.0.1-alpha")
 
         # Header
         header_label = tk.Label(
