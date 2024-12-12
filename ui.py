@@ -41,7 +41,7 @@ class App(tk.Frame):
         def character_perk_info():
             name = character_input.get()
             try:
-                result = data.get_unique_perks(name)
+                result = data.get_character_perks(name)
                 character_infobox.config(
                     text=f"{name} is a {result['alignment']} with the perks: "
                          f"{result[name][0]}, {result[name][1]}, and {result[name][2]}.")
