@@ -1,3 +1,4 @@
+import ai
 import data
 import unittest
 
@@ -66,6 +67,13 @@ class TestGetInfo(unittest.TestCase):
                           'Context': [],
         }
         self.assertEqual(expected_output, actual_output)
+
+    def test_ai_requests(self):
+        # this will fail until I figure out what it will output
+        actual_output = ai.send_ai_request('are you working?')
+        expected_output = ''
+        self.assertEqual(expected_output, actual_output)
+        print(actual_output)
 
 
 if __name__ == '__main__':
