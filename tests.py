@@ -70,7 +70,7 @@ class TestGetInfo(unittest.TestCase):
 
     def test_ai_requests(self):
         # this will fail until I figure out what it will output
-        actual_output = ai.send_ai_request('are you working?')
+        actual_output = ai.send_ai_request('What does the Dead by Daylight perk Dead Hard do?')
         expected_output = ''
         self.assertEqual(expected_output, actual_output)
         print(actual_output)

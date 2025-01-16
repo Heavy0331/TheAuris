@@ -1,17 +1,16 @@
 # AI-related code here
 
 # imports
-import requests
+from ollama import Client
 
-def send_ai_request(prompt):
-    # construct a JSON query
 
-    request = requests.post(
-        "http://127.0.0.1:11434/api/generate",
-        json={
-            "model": "llama3.2",
-            "prompt": prompt,
-            "stream": False
+def send_request(prompt):
+    client = Client(host='https://782e-164-58-69-2.ngrok-free.app')
+    response = client.chat(model='llama3.2', messages=[
+        {
+            "role": "user",
+            "content": prompt
         },
-    )
-    request.raise_for_status()
+    ],)
+
+    return response['message']['content']
