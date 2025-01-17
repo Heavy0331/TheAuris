@@ -1,5 +1,5 @@
 import tkinter as tk
-import data
+import data, ai
 
 
 class App(tk.Frame):
@@ -8,7 +8,7 @@ class App(tk.Frame):
         self.pack()
 
         # Set window title
-        self.master.title("The Observer v0.0.1-alpha")
+        self.master.title("The Observer v0.0.2-alpha")
 
         # Header
         header_label = tk.Label(
@@ -99,3 +99,5 @@ class App(tk.Frame):
             command=perk_description_info
         )
         perk_description_button.grid(row=3, column=0, pady=10)
+
+
