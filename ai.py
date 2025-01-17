@@ -1,5 +1,4 @@
-# AI-related code here
-import os
+# AI-related functions
 
 # imports
 from ollama import Client
