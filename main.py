@@ -1,4 +1,5 @@
 import tkinter as tk
+from hidpi_tk import DPIAwareTk
 from ui import App
 
 """
@@ -7,7 +8,7 @@ client = OpenAI(api_key=secret_key)
 """
 
 # the main entrypoint of the application
-root = tk.Tk()
+root = DPIAwareTk()
 root.geometry("640x480")
 entry = App(root)
 entry.mainloop()
