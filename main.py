@@ -8,7 +8,11 @@ client = OpenAI(api_key=secret_key)
 """
 
 # the main entrypoint of the application
+
+# debug switch -- set to True to enable debug logging
+debug_switch = True
+
 root = DPIAwareTk()
 root.geometry("640x480")
-entry = App(root)
+entry = App(root, debug_switch=debug_switch)
 entry.mainloop()
