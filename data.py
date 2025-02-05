@@ -49,39 +49,39 @@ def get_perk_description(perk_name, debug=False):
 
     try:
         context_list = []
+        result_dict = {
+            "Description": "",
+            "Uniqueness": "",
+            "Context": context_list
+        }
 
         # look in Survivor perks
         for _, perk in survivor_perks.iterrows():
             if perk_name == perk.Name:
                 # check if the perk is unique or not
                 if pd.isna(perk['Associated Character']):
-                    uniqueness = 'generic'
+                    result_dict['Uniqueness'] = 'generic'
                 else:
-                    uniqueness = 'unique'
+                    result_dict['Uniqueness'] = 'unique'
 
                 # check if the perk's description mentions any known status effects
                 # TODO: actually append things to the list
+                """
                 for i in status_effects.get('Name').tolist():
                     if i in perk.Description.lower():
                         context_list.append(status_effects.get('Description'))
-
-                return {
-                    "Description": unicodedata.normalize("NFKD", perk.Description),
-                    "Uniqueness": uniqueness,
-                    "Context": context_list  # TODO: work on adding context for status effects
-                }
+                """
+                result_dict["Description"] = unicodedata.normalize("NFKD", perk.Description)
         # look in Killer perks next
         for _, perk in killer_perks.iterrows():
             if perk_name == perk.Name:
                 if pd.isna(perk['Associated Character']):
-                    uniqueness = 'generic'
+                    result_dict['Uniqueness'] = 'generic'
                 else:
-                    uniqueness = 'unique'
-                return {
-                    "Description": unicodedata.normalize("NFKD", perk.Description),
-                    "Uniqueness": uniqueness,
-                    "Context": context_list
-                }
-
+                    result_dict['Uniqueness'] = 'unique'
+                result_dict["Description"] = unicodedata.normalize("NFKD", perk.Description),
+        if debug:
+            print(f'Returned: {result_dict}')
+        return result_dict
     except KeyError:
         print(f'[debug] Failed to retrieve perk info for {perk_name}')
