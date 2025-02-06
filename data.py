@@ -54,10 +54,12 @@ def get_perk_description(perk_name, debug=False):
             "Uniqueness": "",
             "Context": context_list
         }
+        found = False
 
         # look in Survivor perks
         for _, perk in survivor_perks.iterrows():
             if perk_name == perk.Name:
+                found = True
                 # check if the perk is unique or not
                 if pd.isna(perk['Associated Character']):
                     result_dict['Uniqueness'] = 'generic'
@@ -75,13 +77,16 @@ def get_perk_description(perk_name, debug=False):
         # look in Killer perks next
         for _, perk in killer_perks.iterrows():
             if perk_name == perk.Name:
+                found = True
                 if pd.isna(perk['Associated Character']):
                     result_dict['Uniqueness'] = 'generic'
                 else:
                     result_dict['Uniqueness'] = 'unique'
                 result_dict["Description"] = unicodedata.normalize("NFKD", perk.Description),
+        if not found:
+            raise KeyError
         if debug:
             print(f'Returned: {result_dict}')
         return result_dict
     except KeyError:
-        print(f'[debug] Failed to retrieve perk info for {perk_name}')
+        return f'[debug] Failed to retrieve perk info for {perk_name}'
