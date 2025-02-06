@@ -1,5 +1,5 @@
+import platform
 import tkinter as tk
-from hidpi_tk import DPIAwareTk
 from ui import App
 
 """
@@ -12,7 +12,12 @@ client = OpenAI(api_key=secret_key)
 # debug switch -- set to True to enable debug logging
 debug_switch = True
 
-root = DPIAwareTk()
+# TODO: find a replacement for DPIAwareTk() that natively supports all platforms
+if platform.system() == 'Windows':
+    from hidpi_tk import DPIAwareTk
+    root = DPIAwareTk()
+else:
+    root = tk.Tk()
 root.geometry("640x480")
 entry = App(root, debug_switch=debug_switch)
 entry.mainloop()
