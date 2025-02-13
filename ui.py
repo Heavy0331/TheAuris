@@ -1,7 +1,7 @@
 # This is where the frontend of the app lives
 
 import tkinter as tk
-import data, ai
+import data
 
 
 class App(tk.Frame):
@@ -111,7 +111,7 @@ class App(tk.Frame):
             master,
             text='Test AI functionality',
             command=lambda: ai_response_textvar.set(
-                ai.send_request(
+                data.send_request(
                     "Explain this perk" + perk_description_infobox_var.get()
                 )
             )

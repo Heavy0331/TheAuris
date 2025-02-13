@@ -2,6 +2,7 @@
 # also contains some variables related to the data sources
 import pandas as pd
 import unicodedata
+from ollama import Client
 
 survivor_perks = pd.read_excel('data/Perks.xlsx', sheet_name='Survivor Perks')
 killer_perks = pd.read_excel("data/Perks.xlsx", sheet_name='Killer Perks')
@@ -85,3 +86,15 @@ def get_perk_description(perk_name, debug=False):
         return result_dict
     except KeyError:
         print(f'[debug] Failed to retrieve perk info for {perk_name}')
+
+# send a request to LLaMa 3.2
+def send_request(prompt):
+    client = Client(host='http://127.0.0.1:11434')
+    response = client.chat(model='llama3.2', messages=[
+        {
+            "role": "user",
+            "content": prompt
+        },
+    ],)
+
+    return response['message']['content']
