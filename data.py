@@ -83,18 +83,30 @@ def get_perk_description(perk_name, debug=False):
                 result_dict["Description"] = unicodedata.normalize("NFKD", perk.Description),
         if debug:
             print(f'Returned: {result_dict}')
-        return result_dict
+        # if it's still empty, it means the lookup failed
+        if result_dict == {
+            "Description": "",
+            "Uniqueness": "",
+            "Context": []
+        }:
+            raise KeyError
+        else:
+            return result_dict
     except KeyError:
         print(f'[debug] Failed to retrieve perk info for {perk_name}')
+        return f'[debug] Failed to retrieve perk info for {perk_name}'
 
 # send a request to LLaMa 3.2
-def send_request(prompt):
-    client = Client(host='http://127.0.0.1:11434')
-    response = client.chat(model='llama3.2', messages=[
-        {
-            "role": "user",
-            "content": prompt
-        },
-    ],)
+def send_ai_request(prompt):
+    try:
+        client = Client(host='http://127.0.0.1:11434')
+        response = client.chat(model='llama3.2', messages=[
+            {
+                "role": "user",
+                "content": prompt
+            },
+        ],)
 
-    return response['message']['content']
+        return response['message']['content']
+    except ConnectionError:
+        return "Unable to connect to LLaMa."

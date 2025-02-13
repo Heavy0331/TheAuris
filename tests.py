@@ -30,7 +30,7 @@ class TestGetInfo(unittest.TestCase):
         self.assertIsNotNone(actual_output)
 
     def test_ai_requests(self):
-        actual_output = data.send_request('What does the Dead by Daylight perk Dead Hard do?')
+        actual_output = data.send_ai_request('What does the Dead by Daylight perk Dead Hard do?')
         self.assertIsNotNone(actual_output)
         print(actual_output)
 

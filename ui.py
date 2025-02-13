@@ -10,9 +10,46 @@ class App(tk.Frame):
         self.grid()
 
         # Set window title
-        self.master.title("The Observer v0.0.3-alpha")
+        self.master.title("The Observer v0.0.4-alpha")
 
-        # Header
+        ############################ FUNCTIONS ###############################
+        def character_perk_info():
+            name = character_input.get()
+            # enable the widget, clear its contents, set its contents, and then disable it again
+            try:
+                result = data.get_character_perks(name, debug_switch)
+                character_infobox.config(state='normal')
+                character_infobox.delete(1.0, tk.END)
+                character_infobox.insert(tk.END,
+                         f"{name} is a {result['alignment']} with the perks: "
+                               f"{result[name][0]}, {result[name][1]}, and {result[name][2]}.")
+                character_infobox.config(state='disabled')
+            except IndexError:
+                character_infobox.config(state='normal')
+                character_infobox.delete(1.0, tk.END)
+                character_infobox.insert(tk.END, f'Unknown character: {name}')
+                character_infobox.config(state='disabled')
+
+        def perk_description_info():
+            perk_name = perk_name_entry.get()
+            try:
+                result = data.get_perk_description(perk_name, debug_switch)
+                if result['Context'] is None:
+                    perk_description_infobox_var.set(
+                        f"{perk_name} is a {result['Uniqueness']} "
+                        f"perk that has the following effects: {result['Description']}"
+                    )
+                else:
+                    perk_description_infobox_var.set(
+                        f"{perk_name} is a {result['Uniqueness']} "
+                        f"perk that has the following effects: {result['Description']}."
+                        f"Additional Context: {result['Context']}"
+                    )
+            except Exception as e:
+                perk_description_infobox_var.set(f"Error: {str(e)}")
+        ########################################################################
+
+        ######################### HEADER ###############################
         header_label = tk.Label(
             master,
             text="The Observer",
@@ -20,8 +57,9 @@ class App(tk.Frame):
             pady=10
         )
         header_label.grid(row=0, column=0, columnspan=2, pady=(10, 20))
+        ####
 
-        # Character Info Frame
+        ################## CHARACTER INFO SECTION ####################
         character_frame = tk.Frame(master)
         character_frame.grid(row=1, column=0, padx=10, pady=10, sticky="n")
 
@@ -32,24 +70,18 @@ class App(tk.Frame):
         character_input = tk.Entry(character_frame)
         character_input.grid(row=1, column=0, columnspan=2, pady=5)
 
-        character_infobox = tk.Label(
+        character_infobox_scrollbar = tk.Scrollbar(character_frame)
+        character_infobox = tk.Text(
             character_frame,
-            text="",
-            wraplength=400,
-            justify="left"
+            height=5,
+            width=50,
+            yscrollcommand=character_infobox_scrollbar.set,
+            wrap="word"
         )
+        character_infobox_scrollbar.config(command=character_infobox.yview)
+        character_infobox.config(state='disabled')
         character_infobox.grid(row=2, column=0, columnspan=2, pady=10)
-
-        def character_perk_info():
-            name = character_input.get()
-            try:
-                result = data.get_character_perks(name, debug_switch)
-                character_infobox.config(
-                    text=f"{name} is a {result['alignment']} with the perks: "
-                         f"{result[name][0]}, {result[name][1]}, and {result[name][2]}."
-                )
-            except IndexError:
-                character_infobox.config(text=f'Unknown character: {name}')
+        ##############################################################
 
         info_lookup_button = tk.Button(
             character_frame,
@@ -80,24 +112,6 @@ class App(tk.Frame):
         )
         perk_description_infobox.grid(row=2, column=0, pady=10)
 
-        def perk_description_info():
-            perk_name = perk_name_entry.get()
-            try:
-                result = data.get_perk_description(perk_name, debug_switch)
-                if result['Context'] is None:
-                    perk_description_infobox_var.set(
-                             f"{perk_name} is a {result['Uniqueness']} "
-                             f"perk that has the following effects: {result['Description']}"
-                    )
-                else:
-                    perk_description_infobox_var.set(
-                             f"{perk_name} is a {result['Uniqueness']} "
-                             f"perk that has the following effects: {result['Description']}."
-                             f"Additional Context: {result['Context']}"
-                    )
-            except Exception as e:
-                perk_description_infobox_var.set(f"Error: {str(e)}")
-
         perk_description_button = tk.Button(
             perk_frame,
             text="Get Perk Description",
@@ -111,7 +125,7 @@ class App(tk.Frame):
             master,
             text='Test AI functionality',
             command=lambda: ai_response_textvar.set(
-                data.send_request(
+                data.send_ai_request(
                     "Explain this perk" + perk_description_infobox_var.get()
                 )
             )

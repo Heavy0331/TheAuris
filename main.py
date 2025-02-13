@@ -18,6 +18,6 @@ if platform.system() == 'Windows':
     root = DPIAwareTk()
 else:
     root = tk.Tk()
-root.geometry("640x480")
+root.geometry("1280x720")
 entry = App(root, debug_switch=debug_switch)
 entry.mainloop()
