@@ -10,7 +10,7 @@ class App(tk.Frame):
         self.grid()
 
         # Set window title
-        self.master.title("The Observer v0.0.2-alpha")
+        self.master.title("The Observer v0.0.3-alpha")
 
         # Header
         header_label = tk.Label(
