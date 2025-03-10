@@ -1,0 +1,11 @@
+.user_input {
+    /* why the fuck am I writing another web app */
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', 'Geneva', 'Verdana', sans-serif;
+    animation: fade-in 2s;
+}
+
+@keyframes fade-in {
+    from {opacity: 0%;}
+
+    to {opacity: 100%;}
+}
