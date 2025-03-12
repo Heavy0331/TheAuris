@@ -1,5 +1,5 @@
 # this file contains all the relevant functions related to data processing and data handling
-# also contains some variables related to the data sources
+# also contains some variables related to the data sources (the model)
 import pandas as pd
 import unicodedata
 from ollama import Client
@@ -20,27 +20,31 @@ class CharacterInfo:
 
 
 # take in the name of a character and return a dictionary containing the character's name and a list of their perks
-def get_character_info(character_name, debug=False):
-    character_info = CharacterInfo(name=character_name)
+def get_character_info(name, debug=False):
+    character_info = CharacterInfo()
 
     try:
-        # Filter Survivor perks
-        survivor_perks_filtered = survivor_perks.query("`Associated Character` == @name")
-        if not survivor_perks_filtered.empty:
-            character_info.perks = survivor_perks_filtered["Name"].tolist()
-            character_info.alignment = "Survivor"
-        else:
-            # If no survivor perks found, filter Killer perks
-            killer_perks_filtered = killer_perks.query("`Associated Character` == @name")
-            if not killer_perks_filtered.empty:
-                character_info.perks = killer_perks_filtered["Name"].tolist()
-                character_info.alignment = "Killer"
+        # Try Survivor perks first
+        for _, perk in survivor_perks.iterrows():
+            if name == perk['Associated Character']:
+                character_info.name = name
+                character_info.perks.append(perk['Name'])
+                character_info.alignment = 'Survivor'
+
+        # If no survivor perks found, try Killer perks
+        if character_info.perks == []:
+            for _, perk in killer_perks.iterrows():
+                if name == perk['Associated Character']:
+                    character_info.name = name
+                    character_info.perks.append(perk['Name'])
+                    character_info.alignment = 'Survivor'
 
     except Exception as e:
         print(f"Unhandled error: {e}")
 
+    # debugging statement
     if debug:
-        print(str(character_info))
+        print(f"Returned: {character_info}")
 
     return character_info
 
@@ -104,5 +108,5 @@ def send_ai_request(user_prompt, system_prompt=''):
         return "Unable to connect to LLaMa."
 
 if __name__ == "__main__":
-    print("Do _not_ try to run this module directly.")
+    print("Do not try to run this module directly.")
     exit(1)

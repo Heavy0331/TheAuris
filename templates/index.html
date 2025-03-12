@@ -1,21 +1,38 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <meta charset="utf-8">
-        <title>The Auris 0.0.6</title>
-        <link rel="stylesheet" href="{{ url_for ('static', filename='css/index.css') }}">
+        <meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>The Auris 0.0.7</title>
+        <link rel="stylesheet" href="{{ url_for ('static', filename='css/index.css') }}"/>
     </head>
     <body>
-        <form method="POST" class='user_input'>
+        <p class="rainbow">The Auris v0.0.7</p>
+        <form method="POST" action="/perk" class='user_input' onsubmit="return false;">
             <label for="perk_name">Input a Perk:</label><br>
             <input type="text" id="perk_name" name="perk_name" required>
             <input type="submit" value="Submit">
         </form>
         <br>
-        <form method="POST" class="user_input">
+        <form method="POST" action="/character" class="user_input" onsubmit="return false;">
             <label for="character_name">Input a Character:</label><br>
             <input type="text" id="character_name" name="character_name" required>
             <input type="submit" value="Submit">
         </form>
+
+        <ul id="perk_list"></ul>
+        <!--
+            need to create a
+            Character Info Template:
+            <h2>CharacterName</h2>
+            <ul id=perk_list>
+            </ul>
+
+            Perk Info
+            <h2>Perkname</h2>
+            <p>Associated Character: AssociatedCharacter (Survivor|Killer)</p>
+            <p>Description</p>
+        -->
+        <script src="{{url_for ('static', filename='js/character_info_handler.js') }}"></script>      
     </body>
 </html>
