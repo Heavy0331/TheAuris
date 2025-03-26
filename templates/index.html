@@ -3,36 +3,41 @@
     <head>
         <meta charset="utf-8"/>
         <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-        <title>The Auris 0.0.7</title>
+        <title>The Auris 0.0.8</title>
         <link rel="stylesheet" href="{{ url_for ('static', filename='css/index.css') }}"/>
     </head>
     <body>
-        <p class="rainbow">The Auris v0.0.7</p>
-        <form method="POST" action="/perk" class='user_input' onsubmit="return false;">
+        <nav>
+            <a href="/" class="reset">Clear</a>
+        </nav>
+        <h1>The Auris v0.0.8</h1>
+
+        <!-- perk input section -->
+        <form method="POST" action="/perk" class='user_input'>
             <label for="perk_name">Input a Perk:</label><br>
-            <input type="text" id="perk_name" name="perk_name" required>
+            <input type="text" id="perk_name" name="perk_name">
             <input type="submit" value="Submit">
         </form>
+
+        <h2 id="perk_name">{{ perk_name }}</h2>
+        <p id="perk_description">{{ perk_description }}</p>
         <br>
-        <form method="POST" action="/character" class="user_input" onsubmit="return false;">
+
+        <!-- character input section -->
+        <form method="POST" action="/character" class="user_input">
             <label for="character_name">Input a Character:</label><br>
-            <input type="text" id="character_name" name="character_name" required>
+            <input type="text" id="character_name" name="character_name">
             <input type="submit" value="Submit">
         </form>
 
-        <ul id="perk_list"></ul>
-        <!--
-            need to create a
-            Character Info Template:
-            <h2>CharacterName</h2>
-            <ul id=perk_list>
+        {# Dynamically create the perk content#}
+        {% if character_name and perks %}
+            <h2 class="character_info">{{ character_name }}</h2>
+            <ul class="character_info">
+            {% for perk in perks %}
+                <li class="character_info">{{ perk }}</li>
+            {% endfor %}
             </ul>
-
-            Perk Info
-            <h2>Perkname</h2>
-            <p>Associated Character: AssociatedCharacter (Survivor|Killer)</p>
-            <p>Description</p>
-        -->
-        <script src="{{url_for ('static', filename='js/character_info_handler.js') }}"></script>      
+        {% endif %}   
     </body>
 </html>

@@ -1,28 +1,17 @@
-/* make the fonts all pretty like */
-p, li.perk, label  {
+body {
     font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', 'Geneva', 'Verdana', sans-serif;
 }
+.reset {
+    position: absolute;
 
+    top: 0;
+    right: 0;
+}
 .user_input {
     animation: fade-in 2s;
 }
 
-/* A fancy animation and nothing more */
-.rainbow {
-    animation: rainbow 5s infinite;
-}
-
 @keyframes fade-in {
     from {opacity: 0%;}
-
     to {opacity: 100%;}
-}
-
-@keyframes rainbow {
-    0% {color:#FF0000;}
-    20% {color:#FFFF00;}
-    40% {color:#00FF00;}
-    60% {color:#00FFFF;}
-    80% {color:#0000FF;}
-    100% {color:#FF0000;}
 }
