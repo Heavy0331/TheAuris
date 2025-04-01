@@ -11,12 +11,9 @@ status_effects = pd.read_excel('data/Status Effects.xlsx')
 
 @dataclass
 class CharacterInfo:
-    name: str  = ''
-    perks: list[str] = field(default_factory=list)
+    name: str = ''
     alignment: str = ''
-
-    def __str__(self):
-        return f'A {self.alignment} named {self.name} with the perks {self.perks}'
+    perks: list[str] = field(default_factory=list)
 
 
 # take in the name of a character and return a dictionary containing the character's name and a list of their perks
@@ -49,21 +46,13 @@ def get_character_info(name, debug=False):
     return character_info
 
 
-
-# take in the name of a perk and return the description of the perk along with context relating to any status effects
-# mentioned by the perk's description
-
 @dataclass
 class PerkInfo:
     name: str = ''
-    is_unique: str = ''
     alignment: str = ''
     associated_char: str = ''
     description: str = ''
     context: list = field(default_factory=list)
-
-    def __str__(self):
-        return f'{self.name} is a {self.uniqueness} perk that belongs to {self.associated_char}'
 
 def get_perk_info(perk_name, debug=False):
     perk_info = PerkInfo(name=perk_name)
@@ -71,24 +60,23 @@ def get_perk_info(perk_name, debug=False):
     # Query Survivor perks
     survivor_match = survivor_perks.query("Name == @perk_name")
     if not survivor_match.empty:
-        perk = survivor_match.iloc[0]  # Get the first row as a Series
-        associated_character = perk['Associated Character']
-        perk_info.is_unique = 'generic' if pd.isna(associated_character) else 'unique'
-        perk_info.alignment = 'Survivor'
-        perk_info.associated_char = associated_character
-        perk_info.description = unicodedata.normalize("NFKD", perk.Description)
-        perk_info.context = survivor_match['Status Effects'].iloc[0].split(', ')
+       perk = survivor_match.iloc[0]
+       associated_character = perk['Associated Character']
+       perk_info.associated_char = '(generic)' if pd.isna(associated_character) else associated_character 
+       perk_info.alignment = 'Survivor'
+       perk_info.description = unicodedata.normalize("NFKD", perk.Description)
+       perk_info.context = survivor_match['Status Effects'].iloc[0].split(', ')
+    
 
     # Query Killer perks
     killer_match = killer_perks.query("Name == @perk_name")
     if not killer_match.empty:
-        perk = killer_match.iloc[0]  # Get the first row as a Series
+        perk = killer_match.iloc[0]
         associated_character = perk['Associated Character']
-        perk_info.is_unique = 'generic' if pd.isna(associated_character) else 'unique'
+        perk_info.associated_char = '(generic)' if pd.isna(associated_character) else associated_character 
         perk_info.alignment = 'Killer'
-        perk_info.associated_char = associated_character
         perk_info.description = unicodedata.normalize("NFKD", perk.Description)
-        perk_info.context = survivor_match['Status Effects'].iloc[0].split(', ')
+        perk_info.context = killer_match['Status Effects'].iloc[0].split(', ')
 
     if debug:
         print(f'Returned: {perk_info}')
