@@ -34,7 +34,7 @@ def get_character_info(name, debug=False):
                 if name.title() == perk['Associated Character']:
                     character_info.name = name
                     character_info.perks.append(perk['Name'])
-                    character_info.alignment = 'Survivor'
+                    character_info.alignment = 'Killer'
 
     except Exception as e:
         print(f"Unhandled error: {e}")
@@ -65,7 +65,10 @@ def get_perk_info(perk_name, debug=False):
        perk_info.associated_char = '(generic)' if pd.isna(associated_character) else associated_character 
        perk_info.alignment = 'Survivor'
        perk_info.description = unicodedata.normalize("NFKD", perk.Description)
-       perk_info.context = survivor_match['Status Effects'].iloc[0].split(', ')
+       try:
+           perk_info.context = survivor_match['Status Effects'].iloc[0].split(', ')
+       except AttributeError:
+           perk_info.context = []
     
 
     # Query Killer perks
@@ -76,7 +79,10 @@ def get_perk_info(perk_name, debug=False):
         perk_info.associated_char = '(generic)' if pd.isna(associated_character) else associated_character 
         perk_info.alignment = 'Killer'
         perk_info.description = unicodedata.normalize("NFKD", perk.Description)
-        perk_info.context = killer_match['Status Effects'].iloc[0].split(', ')
+        try:
+            perk_info.context = killer_match['Status Effects'].iloc[0].split(', ')
+        except AttributeError:
+            perk_info.context = []
 
     if debug:
         print(f'Returned: {perk_info}')
