@@ -1,5 +1,5 @@
 # this file contains all the relevant functions related to data processing and data handling
-# also contains some variables related to the data sources (the model)
+# also contains some variables related to the data sources -- this is the
 import pandas as pd
 import unicodedata
 from ollama import Client

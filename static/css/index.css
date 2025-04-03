@@ -1,5 +1,12 @@
 body {
-    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', 'Geneva', 'Verdana', sans-serif;
+    font-family: sans-serif;
+    background: rgb(132,132,140);
+    background: linear-gradient(120deg, rgba(132,132,140,1) 0%, rgba(136,8,8,1) 50%, rgba(120,6,6,1) 100%);
+}
+
+nav {
+    text-align: center;
+    margin: auto;
 }
 .reset {
     position: absolute;

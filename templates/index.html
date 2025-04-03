@@ -9,23 +9,24 @@
     <body>
         <nav>
             <a href="/" class="reset">Clear</a>
+            <h1>The Auris v0.0.8</h1>
         </nav>
-        <h1>The Auris v0.0.8</h1>
+
 
         <!-- perk input section -->
-        <form method="POST" action="/perk" class='user_input'>
+        <form method="POST" action="/perk" class='user-input'>
             <label for="input_perk_name">Input a Perk:</label><br>
             <input type="text" id="input_perk_name" name="input_perk_name">
             <input type="submit" value="Submit">
         </form>
-        {% if perk_name %}
-            <h2 class="perk_info">{{ perk_name }}</h2>
-            <p class="perk_info">{{ perk_description }}</p>
+        {% if perk_name and perk_description %}
+            <h2 class="perk-info">{{ perk_name }}</h2>
+            <p class="perk-info">{{ perk_description }}</p>
         {% endif %}
         <br>
 
         <!-- character input section -->
-        <form method="POST" action="/character" class="user_input">
+        <form method="POST" action="/character" class="user-input">
             <label for="input_character_name">Input a Character:</label><br>
             <input type="text" id="input_character_name" name="input_character_name">
             <input type="submit" value="Submit">
