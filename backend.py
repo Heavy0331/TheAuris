@@ -29,7 +29,7 @@ def get_character_info(name, debug=False):
                 character_info.alignment = 'Survivor'
 
         # If no survivor perks found, try Killer perks
-        if character_info.perks == []:
+        if not character_info.perks:
             for _, perk in killer_perks.iterrows():
                 if name.title() == perk['Associated Character']:
                     character_info.name = name
@@ -112,4 +112,4 @@ def send_ai_request(user_prompt, system_prompt=''):
 
 if __name__ == "__main__":
     print("Do not try to run this module directly.")
-    exit(1)
+    raise RuntimeError
