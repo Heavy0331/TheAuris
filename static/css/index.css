@@ -1,46 +1,91 @@
 body {
     font-family: sans-serif;
-    background: rgb(132,132,140);
+    background: gray;
 }
 
+
+/* set up the background so that it looks distinct */
 .loadout {
     text-align: center;
-    right: 50px;
-    border: 100px 150px 100px 150px;
-    margin: auto;
+    justify: right;
+    /* top: 80px; */
+    padding: 1rem 0.5rem 1rem 0.5rem;
+    border: 50%;
     position: absolute;
-    background-color: #c0c0c0;
+    background-color: lightgray;
 }
 
-img.perk {
-    width: 50px;
-    height: 50px;
+/* adjust the image to always be the same size */
+.loadout img {
+    width: 100px;
+    height: 100px;
 }
 
-img.item {
-    width: 50px;
-    height: 50px;
+/* add-ons need to look smaller than the item they're on */
+.loadout img.addon {
+    width: 75px;
+    height: 75px;
 }
-nav > ul {
-    width: 100%;
-    list-style: none;
-    display: block;
-    position: relative;
-    float: none;
+
+
+.loadout p {
+    font-size: 30px;
+}
+
+.loadout img:hover {
+    background-color: darkgray;
+}
+
+
+/* Reset basic nav styles */
+nav ul {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 1rem;
     margin: 0;
-    padding: 0;
-}
-.reset {
-    position: absolute;
-
-    top: 0;
-    right: 0;
-}
-.user_input {
-    animation: fade-in 2s;
+    list-style: none;
+    background-color: #111; /* optional styling */
+    color: white;
 }
 
-@keyframes fade-in {
-    from {opacity: 0%;}
-    to {opacity: 100%;}
+/* Each li will flex: 1 to help center the middle one */
+nav li {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* First and last li should align their contents outward */
+nav li:first-child {
+    justify-content: flex-start;
+}
+nav li:last-child {
+    justify-content: flex-end;
+}
+
+/* Optional styling */
+nav h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    text-align: center;
+}
+nav .menu {
+    cursor: pointer;
+}
+nav .reset {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+input[type=text] {
+    width: 25%;
+    padding: 12px 20px;
+    margin: 8px 0;
+    display: inline-block;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
 }

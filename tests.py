@@ -9,9 +9,9 @@ class Tests(unittest.TestCase):
         self.assertEqual(backend_result, expected_obj)
     
 
-    def test_perk_info_functionality(self):
+    def test_generic_perk(self):
         backend_result = get_perk_info('Deja Vu')
-        expected_obj = PerkInfo('Deja Vu', 'Survivor', '', 'The auras of 3 generators which are in close proximity to '
+        expected_obj = PerkInfo('Deja Vu', 'Survivor', '(generic)', 'The auras of 3 generators which are in close proximity to '
                                                            'one another are revealed to you. Gain a 4/5/6% repair speed'
                                                            ' bonus on the revealed generators.', [])
         self.assertEqual(backend_result, expected_obj)

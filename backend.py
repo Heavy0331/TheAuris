@@ -61,8 +61,7 @@ def get_perk_info(perk_name, debug=False):
     survivor_match = survivor_perks.query("Name == @perk_name")
     if not survivor_match.empty:
        perk = survivor_match.iloc[0]
-       associated_character = perk['Associated Character']
-       perk_info.associated_char = '(generic)' if pd.isna(associated_character) else associated_character 
+       perk_info.associated_char = '(generic)' if pd.isna(perk['Associated Character']) else perk['Associated Character']
        perk_info.alignment = 'Survivor'
        perk_info.description = unicodedata.normalize("NFKD", perk.Description)
        try:
