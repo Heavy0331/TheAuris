@@ -17,16 +17,20 @@ def retrieve_character_info():
         result = backend.get_character_info(user_input)
         return render_template('index.html', perks=result.perks, character_name=result.name)
 
-@app.route('/perk', methods=['GET'])
+@app.route('/perk', methods=['GET', 'POST'])
 def perk():
-    return render_template('perk.html') # renders a page where the user can enter the perk, which then submits to /perk_info
+    if request.method == 'POST':
+        user_input = request.form.get('input_perk_name')
+        result = backend.get_perk_info(user_input)
+    # renders a page where the user can enter the perk, which then submits to /perk_info
+    return render_template('perk.html', perk_name=result.name, perk_description=result.description)
 
 @app.route('/perk_info', methods=['POST'])
 def retrieve_perk_info():
     try:
         user_input = request.form.get('input_perk_name')
         result = backend.get_perk_info(user_input)
-        return render_template('more_info.html', perk_description=result.description)
+        return render_template('perk.html', perk_description=result.description)
     except Exception as e:
         return render_template('error.html', error_message=str(e))
 

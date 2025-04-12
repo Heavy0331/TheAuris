@@ -4,17 +4,17 @@ from backend import *
 
 class Tests(unittest.TestCase):
     def test_character_info_functionality(self):
-        backend_result = get_character_info('David King')
+        actual_obj = get_character_info('David King')
         expected_obj = CharacterInfo('David King', 'Survivor',  ['Dead Hard', 'No Mither', 'We\'re Gonna Live Forever'])
-        self.assertEqual(backend_result, expected_obj)
+        self.assertEqual(expected_obj, actual_obj)
     
 
     def test_generic_perk(self):
-        backend_result = get_perk_info('Deja Vu')
-        expected_obj = PerkInfo('Deja Vu', 'Survivor', '(generic)', 'The auras of 3 generators which are in close proximity to '
+        actual_obj = get_perk_info('Deja Vu')
+        expected_obj = PerkInfo('Deja Vu', 'Survivor', None, 'The auras of 3 generators which are in close proximity to '
                                                            'one another are revealed to you. Gain a 4/5/6% repair speed'
-                                                           ' bonus on the revealed generators.', [])
-        self.assertEqual(backend_result, expected_obj)
+                                                           ' bonus on the revealed generators.', None)
+        self.assertEqual(expected_obj, actual_obj)
 
 
     @patch("sys.argv", ['backend.py'])
