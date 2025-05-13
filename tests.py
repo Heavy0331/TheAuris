@@ -11,9 +11,9 @@ class Tests(unittest.TestCase):
 
     def test_generic_perk(self):
         actual_obj = get_perk_info('Deja Vu')
-        expected_obj = PerkInfo('Deja Vu', 'Survivor', None, 'The auras of 3 generators which are in close proximity to '
-                                                           'one another are revealed to you. Gain a 4/5/6% repair speed'
-                                                           ' bonus on the revealed generators.', None)
+        expected_obj = PerkInfo('Deja Vu', 'Survivor', None, 'The auras of 3 generators which are in close proximity '
+                                                           'to one another are revealed to you. Gain a 4/5/6% repair '
+                                                           'speed bonus on the revealed generators.', None)
         self.assertEqual(expected_obj, actual_obj)
 
 

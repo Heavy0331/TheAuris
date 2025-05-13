@@ -3,22 +3,104 @@ body {
     background: gray;
 }
 
+.perk.uncommon {
+    background-image: url('../img/background/perk/uncommon.png');
+}
+
+.perk.rare {
+    background-image: url('../img/background/perk/rare.png');
+}
+
+.perk.very-rare {
+    background-image: url('../img/background/perk/very-rare.png');
+}
+
+.offering.common {
+    background-image: url('../img/background/offering/common.png');
+}
+
+.offering.event {
+    background-image: url('../img/background/offering/event.png');
+}
+
+.offering.rare {
+    background-image: url('../img/background/offering/rare.png');
+}
+
+.offering.uncommon {
+    background-image: url('../img/background/offering/uncommon.png');
+}
+
+.offering.rare {
+    background-image: url('../img/background/offering/rare.png');
+}
+
+.offering.very-rare {
+    background-image: url('../img/background/offering/very-rare.png');
+}
+
+.offering.visceral {
+    background-image: url('../img/background/offering/visceral.png');
+}
+
+.item.common {
+    background-image: url('../img/background/item/common.png');
+}
+
+.item.uncommon {
+    background-image: url('../img/background/item/uncommon.png');
+}
+
+.item.rare {
+    background-image: url('../img/background/item/rare.png');
+}
+
+.item.very-rare {
+    background-image: url('../img/background/item/very-rare.png');
+}
+
+.item.visceral {
+    background-image: url('../img/background/item/visceral.png');
+}
+
+.addon.common {
+    background-image: url('../img/background/item/common.png');
+}
+
+.addon.uncommon {
+    background-image: url('../img/background/item/uncommon.png');
+}
+
+.addon.rare {
+    background-image: url('../img/background/item/rare.png');
+}
+
+.addon.very-rare {
+    background-image: url('../img/background/item/very-rare.png');
+}
+
+.addon.visceral {
+    background-image: url('../img/background/item/visceral.png');
+}
 
 /* set up the background so that it looks distinct */
 .loadout {
     text-align: center;
-    justify: right;
-    /* top: 80px; */
-    padding: 1rem 0.5rem 1rem 0.5rem;
-    border: 50%;
+    width:50vw;
+    height:95vh;
     position: absolute;
+    top: 8.5vh;
+    right: 0;
     background-color: lightgray;
 }
 
 /* adjust the image to always be the same size */
 .loadout img {
-    width: 100px;
-    height: 100px;
+    width: 150px;
+    height: 150px;
+    background-position: center;
+    background-size: cover;
+    cursor: pointer;
 }
 
 /* add-ons need to look smaller than the item they're on */
@@ -27,7 +109,10 @@ body {
     height: 75px;
 }
 
-
+.loadout img.item {
+    width: 100px;
+    height: 100px;
+}
 .loadout p {
     font-size: 30px;
 }
@@ -35,7 +120,6 @@ body {
 .loadout img:hover {
     background-color: darkgray;
 }
-
 
 /* Reset basic nav styles */
 nav ul {
@@ -45,7 +129,7 @@ nav ul {
     padding: 0.5rem 1rem;
     margin: 0;
     list-style: none;
-    background-color: #111; /* optional styling */
+    background-color: #111;
     color: white;
 }
 
@@ -88,4 +172,30 @@ input[type=text] {
     border: 1px solid #ccc;
     border-radius: 4px;
     box-sizing: border-box;
+}
+
+#addonSidebar {
+  position: fixed;
+  top: 0;
+  right: -260px;              /* hidden off-screen */
+  width: 260px;
+  height: 100%;
+  background: #fff;
+  box-shadow: -2px 0 5px rgba(0,0,0,0.3);
+  transition: right 0.25s ease-out;
+  overflow-y: auto;
+  padding: 1rem;
+  z-index: 1000;
+}
+#addonSidebar.open {
+  right: 0;                   /* slide into view */
+}
+.addon-icon {
+  cursor: pointer;
+  margin-bottom: 0.75rem;
+  text-align: center;
+}
+.addon-icon img {
+  max-width: 100%;
+  border-radius: 4px;
 }

@@ -26,52 +26,43 @@
             </ul>
         </nav>
 
-        <!-- perk input section -->
-        <form method="POST" action="/perk" class='user-input'>
-            <label for="input_perk_name">Input a Perk:</label><br>
-            <input type="text" id="input_perk_name" name="input_perk_name">
-            <input type="submit" value="Submit">
-        </form>
-        {% if perk_name and perk_description %}
-            <h2 class="perk-info">{{ perk_name }}</h2>
-            <p class="perk-info">{{ perk_description }}</p>
-        {% endif %}
-        <br>
-
-        <!-- character input section -->
-        <form method="POST" action="/character" class="user-input">
-            <label for="input_character_name">Input a Character:</label><br>
-            <input type="text" id="input_character_name" name="input_character_name">
-            <input type="submit" value="Submit">
-        </form>
-
         {# Dynamically create the perk content #}<br>
         {% if character_name and perks %}
-            <h2 class="character_info">{{ character_name }}</h2>
-            <ul class="character_info">
+        <div class="character-info">
+            <h2>{{ character_name }}</h2>
+            <ul>
             {% for perk in perks %}
-                <li class="character_info">{{ perk }}
+                <li>{{ perk }}</li>
             {% endfor %}
             </ul>
+        </div>
         {% endif %}
 
         <div class="loadout">
             <div class="perk-section">
                 <p>PERKS</p>
                 <div class="perks">
-                    {% for i in range(4) %}
-                    <img class="perk" src="{{ url_for ('static', filename='img/perk1.png') }}" />
-                    {% endfor %}
+                    <img class="perk very-rare" id="perk1" src="" />
+                    <img class="perk very-rare" id="perk2" src="" />
+                    <img class="perk very-rare" id="perk3" src="" />
+                    <img class="perk very-rare" id="perk4" src="" />
                 </div>
             </div>
             <div class="item-section">
                 <p>ITEM</p>
-                <div class="item">
-                    <img src="{{ url_for ('static', filename='img/toolbox.png') }}" />
-                    <img class="addon" src="{{ url_for ('static', filename='img/addon1.png') }}" />
-                    <img class="addon" src="{{ url_for ('static', filename='img/addon2.png') }}" />
+                <div class="items">
+                    <img class="item uncommon" id="item" src="{{ url_for ('static', filename='img/item/toolbox/toolbox.png') }}" />
+                    <img class="addon common" id="addon1" src="" />
+                    <img class="addon common" id="addon2" src="" />
+                </div>
+            </div>
+            <div class="offering-section">
+                <p>OFFERING</p>
+                <div class="offerings">
+                    <img class="offering common" src="" />
                 </div>
             </div>
         </div>
+        <script src="{{ url_for ('static', filename='js/getDataFromBackend.js')}}" ></script>
     </body>
 </html>

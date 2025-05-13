@@ -2,12 +2,20 @@
 # also contains some variables related to the data sources -- this is the
 import sqlite3
 from dataclasses import dataclass, field
+import base64
 
 @dataclass
 class CharacterInfo:
     name: str = ''
     alignment: str = ''
     perks: list = field(default_factory=list)
+
+    def to_dict(self):
+        return {
+            "name": self.name,
+            "alignment": self.alignment,
+            "perks": self.perks
+        }
 
 
 # take in the name of a character and return a dictionary containing the character's name and a list of their perks
@@ -40,7 +48,16 @@ class PerkInfo:
     alignment: str = ''
     associated_char: str|None = ''
     description: str = ''
-    context: list|None = field(default_factory=list)
+    status_effects: list|None = field(default_factory=list)
+
+    def to_dict(self):
+        return {
+            "name": self.name,
+            "alignment": self.alignment,
+            "associated_char": self.associated_char,
+            "description": self.description,
+            "status_effects": self.status_effects
+        }
 
 def get_perk_info(perk):
     perk_info = PerkInfo()
@@ -52,18 +69,61 @@ def get_perk_info(perk):
         match = query.fetchall()[0]
         perk_info.alignment = 'Survivor'
     except IndexError:
-        query = connection.execute('Select * FROM killer_perks WHERE name =?', [perk])
+        query = connection.execute('Select * FROM killer_perks WHERE Name =?', [perk])
         match = query.fetchall()[0]
         perk_info.alignment = 'Killer'
 
-
+    perk_description = match[2]
+    print(perk_description)
     perk_info.associated_char = match[3]
     perk_info.description = match[2]
-    perk_info.context = match[4]
+    perk_info.status_effects = match[4]
 
     return perk_info
 
 
+@dataclass
+class AddonInfo:
+    name: str = ''
+    rarity: str = ''
+    item: str = ''
+    description: str = ''
+    icon: bytes = None
+
+    def to_dict(self):
+        return {
+            "name": self.name,
+            "rarity": self.rarity,
+            "item": self.item,
+            "description": self.description,
+            "icon": self.icon
+        }
+
+
+def get_addon_info(addon):
+    addon_info = AddonInfo()
+    addon_info.name = addon
+
+    try:
+        connection = sqlite3.connect('data/info.db')
+        query = connection.execute('SELECT * FROM addons WHERE Name =?', [addon])
+        match = query.fetchall()[0]
+        addon_info.rarity = match[2]
+        addon_info.item = match[3]
+        addon_info.description = match[4]
+        addon_info.icon = match[5]
+
+    except Exception as e:
+        print('Uncaught exception: ', e)
+    return addon_info
+
+def get_all_addons():
+    connection = sqlite3.connect('data/info.db')
+    cursor = connection.execute('SELECT * FROM addons')
+
+    addons = cursor.fetchall()
+    return addons
+
+
 if __name__ == "__main__":
-    print("Do not try to run this module directly.")
-    raise RuntimeError
+    print(get_addon_info('Battery').to_json())
