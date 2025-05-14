@@ -10,26 +10,6 @@ def entry():
     return render_template('index.html.jinja')
 
 
-@app.route('/character', methods=['POST'])
-def character():
-    data = request.get_json()
-    character_info = backend.get_character_info(data['character'])
-    return jsonify(character_info)
-
-
-@app.route('/perk', methods=['GET', 'POST'])
-def perk():
-    if request.method == 'POST':
-        data = request.get_json()
-        perk_info = backend.get_perk_info(data['perk'])
-        return jsonify(perk_info.to_dict())
-    elif request.method == 'GET':
-        data = request.form.get('input_perk_name')
-        result = backend.get_perk_info(data)
-        return render_template('index.html.jinja', )
-    else:
-        return None
-
 @app.route('/addon', methods=['POST'])
 def addon():
     if request.method == 'POST':
@@ -40,18 +20,27 @@ def addon():
     return None
 
 
-@app.route('/favicon.ico')
-def favicon():
-    return redirect(url_for('static', filename='icon/favicon.ico'))
-
-
 @app.route('/apple-touch-icon.png')
 def apple_touch_icon():
     return redirect(url_for('static', filename='icon/apple-touch-icon.png'))
 
+
 @app.route('/apple-touch-icon-precomposed.png')
 def apple_touch_icon_precomposed():
     return redirect(url_for('static', filename='icon/apple-touch-icon.png'))
+
+
+@app.route('/character', methods=['POST'])
+def character():
+    data = request.get_json()
+    character_info = backend.get_character_info(data['character'])
+    return jsonify(character_info)
+
+
+@app.route('/favicon.ico')
+def favicon():
+    return redirect(url_for('static', filename='icon/favicon.ico'))
+
 
 @app.route('/favicon-16x16.png')
 def favicon_16x16():
@@ -61,6 +50,16 @@ def favicon_16x16():
 @app.route('/favicon-32x32.png')
 def favicon_32x32():
     return redirect(url_for('static', filename='icon/favicon-32x32.png'))
+
+
+@app.route('/perk', methods=['POST'])
+def perk():
+    if request.method == 'POST':
+        data = request.get_json()
+        perk_info = backend.get_perk_info(data['perk'])
+        return perk_info.to_json()
+    else:
+        return None
 
 
 def gui_entrypoint():
