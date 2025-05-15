@@ -26,7 +26,7 @@ def perk():
     elif request.method == 'GET':
         data = request.form.get('input_perk_name')
         result = backend.get_perk_info(data)
-        return render_template('index.html.jinja', )
+        return render_template('index.html.jinja')
     else:
         return None
 
@@ -44,15 +44,6 @@ def addon():
 def favicon():
     return redirect(url_for('static', filename='icon/favicon.ico'))
 
-
-@app.route('/apple-touch-icon.png')
-def apple_touch_icon():
-    return redirect(url_for('static', filename='icon/apple-touch-icon.png'))
-
-@app.route('/apple-touch-icon-precomposed.png')
-def apple_touch_icon_precomposed():
-    return redirect(url_for('static', filename='icon/apple-touch-icon.png'))
-
 @app.route('/favicon-16x16.png')
 def favicon_16x16():
     return redirect(url_for('static', filename='icon/favicon-16x16.png'))
@@ -61,6 +52,21 @@ def favicon_16x16():
 @app.route('/favicon-32x32.png')
 def favicon_32x32():
     return redirect(url_for('static', filename='icon/favicon-32x32.png'))
+
+@app.route('/android-chrome-192x192.png')
+def android_chrome_192x192_icon():
+    return redirect(url_for('static', filename='icon/android-chrome-192x192.png'))
+
+@app.route('/android-chrome-512x512.png')
+def android_chrome_512x512_icon():
+    return redirect(url_for('static', filename='icon/android-chrome-512x512.png'))
+@app.route('/apple-touch-icon.png')
+def apple_touch_icon():
+    return redirect(url_for('static', filename='icon/apple-touch-icon.png'))
+
+@app.route('/apple-touch-icon-precomposed.png')
+def apple_touch_icon_precomposed():
+    return redirect(url_for('static', filename='icon/apple-touch-icon.png'))
 
 
 def gui_entrypoint():

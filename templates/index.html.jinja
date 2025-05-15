@@ -42,27 +42,29 @@
             <div class="perk-section">
                 <p>PERKS</p>
                 <div class="perks">
-                    <img class="perk very-rare" id="perk1" src="" />
-                    <img class="perk very-rare" id="perk2" src="" />
-                    <img class="perk very-rare" id="perk3" src="" />
-                    <img class="perk very-rare" id="perk4" src="" />
+                    <img class="perk very-rare" alt="The first perk" id="perk1" src="{{ url_for('static', filename='img/empty.png') }}"/>
+                    <img class="perk very-rare" alt="The second perk" id="perk2" src="{{ url_for('static', filename='img/empty.png') }}"/>
+                    <img class="perk very-rare" alt="The third perk" id="perk3" src="{{ url_for('static', filename='img/empty.png') }}"/>
+                    <img class="perk very-rare" alt="The fourth perk" id="perk4" src="{{ url_for('static', filename='img/empty.png') }}"/>
                 </div>
             </div>
             <div class="item-section">
                 <p>ITEM</p>
                 <div class="items">
-                    <img class="item uncommon" id="item" src="{{ url_for ('static', filename='img/item/toolbox/toolbox.png') }}" />
-                    <img class="addon common" id="addon1" src="" />
-                    <img class="addon common" id="addon2" src="" />
+                    <img class="item uncommon" id="item" alt="the offering or power"
+                         src="{{ url_for('static', filename='img/empty.png') }}">
+
+                    <img class="addon common" id="addon1" alt="the first addon" src="{{ url_for('static', filename='img/empty.png') }}" >
+                    <img class="addon common" id="addon2" alt="the second addon" src="{{ url_for('static', filename='img/empty.png') }}" >
                 </div>
             </div>
             <div class="offering-section">
                 <p>OFFERING</p>
                 <div class="offerings">
-                    <img class="offering common" src="" />
+                    <img class="offering common" id="offering1" alt="An offering to the Entity" src="{{ url_for('static', filename='img/empty.png') }}"/>
                 </div>
             </div>
         </div>
-        <script src="{{ url_for ('static', filename='js/getDataFromBackend.js')}}" ></script>
+        <script src="{{ url_for ('static', filename='js/frontEnd.js')}}" ></script>
     </body>
 </html>

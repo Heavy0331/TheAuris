@@ -4,83 +4,83 @@ body {
 }
 
 .perk.uncommon {
-    background-image: url('../img/background/perk/uncommon.png');
+    background-image: url('../img/background-rarities/perk/uncommon.png');
 }
 
 .perk.rare {
-    background-image: url('../img/background/perk/rare.png');
+    background-image: url('../img/background-rarities/perk/rare.png');
 }
 
 .perk.very-rare {
-    background-image: url('../img/background/perk/very-rare.png');
+    background-image: url('../img/background-rarities/perk/very-rare.png');
 }
 
 .offering.common {
-    background-image: url('../img/background/offering/common.png');
+    background-image: url('../img/background-rarities/offering/common.png');
 }
 
 .offering.event {
-    background-image: url('../img/background/offering/event.png');
+    background-image: url('../img/background-rarities/offering/event.png');
 }
 
 .offering.rare {
-    background-image: url('../img/background/offering/rare.png');
+    background-image: url('../img/background-rarities/offering/rare.png');
 }
 
 .offering.uncommon {
-    background-image: url('../img/background/offering/uncommon.png');
+    background-image: url('../img/background-rarities/offering/uncommon.png');
 }
 
 .offering.rare {
-    background-image: url('../img/background/offering/rare.png');
+    background-image: url('../img/background-rarities/offering/rare.png');
 }
 
 .offering.very-rare {
-    background-image: url('../img/background/offering/very-rare.png');
+    background-image: url('../img/background-rarities/offering/very-rare.png');
 }
 
 .offering.visceral {
-    background-image: url('../img/background/offering/visceral.png');
+    background-image: url('../img/background-rarities/offering/visceral.png');
 }
 
 .item.common {
-    background-image: url('../img/background/item/common.png');
+    background-image: url('../img/background-rarities/item/common.png');
 }
 
 .item.uncommon {
-    background-image: url('../img/background/item/uncommon.png');
+    background-image: url('../img/background-rarities/item/uncommon.png');
 }
 
 .item.rare {
-    background-image: url('../img/background/item/rare.png');
+    background-image: url('../img/background-rarities/item/rare.png');
 }
 
 .item.very-rare {
-    background-image: url('../img/background/item/very-rare.png');
+    background-image: url('../img/background-rarities/item/very-rare.png');
 }
 
 .item.visceral {
-    background-image: url('../img/background/item/visceral.png');
+    background-image: url('../img/background-rarities/item/visceral.png');
 }
 
 .addon.common {
-    background-image: url('../img/background/item/common.png');
+    background-image: url('../img/background-rarities/item/common.png');
 }
 
 .addon.uncommon {
-    background-image: url('../img/background/item/uncommon.png');
+    background-image: url('../img/background-rarities/item/uncommon.png');
 }
 
 .addon.rare {
-    background-image: url('../img/background/item/rare.png');
+    background-image: url('../img/background-rarities/item/rare.png');
 }
 
 .addon.very-rare {
-    background-image: url('../img/background/item/very-rare.png');
+    background-image: url('../img/background-rarities/item/very-rare.png');
 }
 
 .addon.visceral {
-    background-image: url('../img/background/item/visceral.png');
+    background-image: url('../img/background-rarities/item/visceral.png');
 }
 
 /* set up the background so that it looks distinct */
@@ -118,7 +118,10 @@ body {
 }
 
 .loadout img:hover {
-    background-color: darkgray;
+    background-color: lightgray;
+    transform: scale(1.1);
+    transition: transform 0.1s ease-in-out;
+
 }
 
 /* Reset basic nav styles */
