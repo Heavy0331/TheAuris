@@ -69,7 +69,7 @@ function testDataFunctionality() {
  * the perk info */
 function onPerkSelect(perk) {
  perks.forEach(perk => {
-     perk.addEventListener('click', )
+     perk.addEventListener('click',)
  });
 }
 
