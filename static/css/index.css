@@ -3,6 +3,10 @@ body {
     background: gray;
 }
 
+.hidden {
+    display: none;
+}
+
 .perk.uncommon {
     background-image: url('../img/background-rarities/perk/uncommon.png');
 }
@@ -67,12 +71,23 @@ body {
     background-image: url('../img/background-rarities/item/common.png');
 }
 
-.addon.uncommon {
-    background-image: url('../img/background-rarities/item/uncommon.png');
+.addon.icon {
+    cursor: pointer;
+    margin-bottom: 0.75rem;
+    text-align: center;
+}
+
+.addon-icon img {
+    max-width: 100%;
+    border-radius: 4px;
 }
 
 .addon.rare {
     background-image: url('../img/background-rarities/item/rare.png');
+}
+
+.addon.uncommon {
+    background-image: url('../img/background-rarities/item/uncommon.png');
 }
 
 .addon.very-rare {
@@ -192,13 +207,4 @@ input[type=text] {
 }
 #addonSidebar.open {
   right: 0;                   /* slide into view */
-}
-.addon-icon {
-  cursor: pointer;
-  margin-bottom: 0.75rem;
-  text-align: center;
-}
-.addon-icon img {
-  max-width: 100%;
-  border-radius: 4px;
 }
