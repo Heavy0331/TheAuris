@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
         <meta charset="utf-8"/>
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -25,41 +25,40 @@
                 <li><a href="/" class="reset">Clear</a></li>
             </ul>
         </nav>
+        <div class="info-panel">
+            <img id="loadout-img" class="hidden" alt="The image for the perk, item, or offering" src="">
+            <h2 id="loadout-name" class="hidden"></h2>
+            <h3 id="loadout-association" class="hiden"></h3>
+            <p id="loadout-description" class="hidden"></p>
 
-        {# Dynamically create the perk content #}<br>
-        {% if character_name and perks %}
-        <div class="character-info">
-            <h2>{{ character_name }}</h2>
-            <ul>
-            {% for perk in perks %}
-                <li>{{ perk }}</li>
-            {% endfor %}
-            </ul>
+            
         </div>
-        {% endif %}
+        <br>
+
         <p id='perk-desc'></p>
         <div class="loadout">
             <div class="perk-section">
                 <p>PERKS</p>
                 <div class="perks">
-                    <img class="perk very-rare" id="perk1" src="" />
-                    <img class="perk very-rare" id="perk2" src="" />
-                    <img class="perk very-rare" id="perk3" src="" />
-                    <img class="perk very-rare" id="perk4" src="" />
+                    {% for i in range(1, 5) %}
+                    <img class="perk very-rare" id="perk{{ i }}" data-perk-name="Iron Maiden" src="{{ url_for('static', filename='img/empty.png') }}"/>
+                    {% endfor %}
                 </div>
             </div>
             <div class="item-section">
                 <p>ITEM</p>
                 <div class="items">
-                    <img class="item uncommon" id="item" src="{{ url_for ('static', filename='img/item/toolbox/toolbox.png') }}" />
-                    <img class="addon common" id="addon1" src="" />
-                    <img class="addon common" id="addon2" src="" />
+                    <img class="item uncommon" id="item" alt="the offering or power"
+                         src="{{ url_for('static', filename='img/empty.png') }}">
+                    {% for i in range(1, 3) %}
+                    <img class="addon common" id="addon{{ i }}" src="{{ url_for('static', filename='img/empty.png') }}" >
+                    {% endfor %}
                 </div>
             </div>
             <div class="offering-section">
                 <p>OFFERING</p>
                 <div class="offerings">
-                    <img class="offering common" src="" />
+                    <img class="offering common" id="offering" src="{{ url_for('static', filename='img/empty.png') }}"/>
                 </div>
             </div>
         </div>
