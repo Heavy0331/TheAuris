@@ -5,6 +5,71 @@ import sqlite3
 from dataclasses import dataclass, field
 
 @dataclass
+class AddonInfo:
+    name: str = ''
+    rarity: str = ''
+    item: str = ''
+    description: str = ''
+    icon: str = ''
+
+    def to_dict(self):
+        return {
+            "name": self.name,
+            "rarity": self.rarity,
+            "item": self.item,
+            "description": self.description,
+            "icon": f'data:image/png;base64,{self.icon}'
+        }
+
+    def to_json(self):
+        return json.dumps(self.to_dict())
+
+
+def get_addon_info(addon, debug=False):
+    addon_info = AddonInfo()
+    addon_info.name = addon
+
+    try:
+        connection = sqlite3.connect('data/info.db')
+        query = connection.execute('SELECT * FROM addons WHERE name =?', [addon])
+        match = query.fetchone()
+        addon_info.rarity = match[1]
+        addon_info.item = match[2]
+        addon_info.description = match[3]
+        addon_info.icon = match[4]
+
+    except Exception as e:
+        print('Uncaught exception: ', e)
+
+    if debug:
+        print(f"Returned: {addon_info}")
+
+    return addon_info
+
+def get_all_addons(debug=False):
+    connection = sqlite3.connect('data/info.db')
+    query = connection.execute('SELECT * FROM addons')
+    results = query.fetchall()
+    addons = []
+
+    for addon in results:
+        addon_info = AddonInfo()
+        addon_info.name = addon[0]
+        addon_info.rarity = addon[1]
+        addon_info.item = addon[2]
+        addon_info.description = addon[3]
+        addon_info.icon = addon[4]
+        if debug:
+            print(f"Returned: {addon_info}")
+        addons.append(addon_info)
+    
+    query.close()
+    connection.close()
+    
+    return addons
+    
+
+@dataclass
 class CharacterInfo:
     name: str = ''
     alignment: str = ''
@@ -45,6 +110,43 @@ def get_character_info(name, debug=False):
 
     return character_info
 
+@dataclass
+class ItemInfo:
+    name: str = ''
+    type: str = ''
+    description: str = ''
+    rarity: str = ''
+    icon: str = ''
+
+    def to_dict(self):
+        return {
+            "name": self.name,
+            "type": self.type,
+            "description": self.description,
+            "rarity": self.rarity,
+            "icon": f'data:image/png;base64,{self.icon}'
+        }
+    def to_json(self):
+        return json.dumps(self.to_dict())
+
+def get_item_info(item, debug=False):
+    item_info = ItemInfo()
+    item_info.name = item
+
+    connection = sqlite3.connect('data/info.db')
+    query = connection.execute('SELECT * FROM items WHERE name =?', [item])
+
+    match = query.fetchone()
+
+    item_info.type = match[1]
+    item_info.description = match[2]
+    item_info.rarity = match[3]
+    item_info.icon = match[4]
+
+    if debug:
+        print(f"Returned: {item_info}")
+
+    return item_info
 
 @dataclass
 class PerkInfo:
@@ -92,84 +194,3 @@ def get_perk_info(perk, debug=False):
         print(f"Returned: {perk_info}")
 
     return perk_info
-
-
-@dataclass
-class AddonInfo:
-    name: str = ''
-    rarity: str = ''
-    item: str = ''
-    description: str = ''
-    icon: str = ''
-
-    def to_dict(self):
-        return {
-            "name": self.name,
-            "rarity": self.rarity,
-            "item": self.item,
-            "description": self.description,
-            "icon": f'data:image/png;base64,{self.icon}'
-        }
-
-    def to_json(self):
-        return json.dumps(self.to_dict())
-
-
-def get_addon_info(addon, debug=False):
-    addon_info = AddonInfo()
-    addon_info.name = addon
-
-    try:
-        connection = sqlite3.connect('data/info.db')
-        query = connection.execute('SELECT * FROM addons WHERE name =?', [addon])
-        match = query.fetchone()
-        addon_info.rarity = match[1]
-        addon_info.item = match[2]
-        addon_info.description = match[3]
-        addon_info.icon = match[4]
-
-    except Exception as e:
-        print('Uncaught exception: ', e)
-
-    if debug:
-        print(f"Returned: {addon_info}")
-
-    return addon_info
-
-@dataclass
-class ItemInfo:
-    name: str = ''
-    type: str = ''
-    description: str = ''
-    rarity: str = ''
-    icon: str = ''
-
-    def to_dict(self):
-        return {
-            "name": self.name,
-            "type": self.type,
-            "description": self.description,
-            "rarity": self.rarity,
-            "icon": f'data:image/png;base64,{self.icon}'
-        }
-    def to_json(self):
-        return json.dumps(self.to_dict())
-
-def get_item_info(item, debug=False):
-    item_info = ItemInfo()
-    item_info.name = item
-
-    connection = sqlite3.connect('data/info.db')
-    query = connection.execute('SELECT * FROM items WHERE name =?', [item])
-
-    match = query.fetchone()
-
-    item_info.type = match[1]
-    item_info.description = match[2]
-    item_info.rarity = match[3]
-    item_info.icon = match[4]
-
-    if debug:
-        print(f"Returned: {item_info}")
-
-    return item_info
