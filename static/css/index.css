@@ -191,20 +191,3 @@ input[type=text] {
     border-radius: 4px;
     box-sizing: border-box;
 }
-
-#addonSidebar {
-  position: fixed;
-  top: 0;
-  right: -260px;              /* hidden off-screen */
-  width: 260px;
-  height: 100%;
-  background: #fff;
-  box-shadow: -2px 0 5px rgba(0,0,0,0.3);
-  transition: right 0.25s ease-out;
-  overflow-y: auto;
-  padding: 1rem;
-  z-index: 1000;
-}
-#addonSidebar.open {
-  right: 0;                   /* slide into view */
-}

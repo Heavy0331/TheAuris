@@ -14,6 +14,17 @@ async function getAddonInfo(addon) {
     }
 }
 
+async function getAllAddons() {
+    try {
+        const response = await fetch('/addon', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ addon: 'ALL' })
+        })
+    }
+
 async function getPerkInfo(perk) {
     try {
         const response = await fetch('/perk', {
@@ -30,6 +41,7 @@ async function getPerkInfo(perk) {
     }
 }
 
+// JSON
 async function getCharacterInfo(character) {
     try {
         const response = await fetch('/character', {
@@ -46,6 +58,7 @@ async function getCharacterInfo(character) {
     }
 }
 
+// JSON
 async function getItemInfo(item) {
     try {
         const response = await fetch('/item', {
@@ -62,7 +75,6 @@ async function getItemInfo(item) {
     }
 }
 
-
 function testDataFunctionality() {
     getAddonInfo('Prayer Rope').then(data => {
         console.log(data);
@@ -78,7 +90,7 @@ function testDataFunctionality() {
     })
 }
 
-/* whenever a user selects an img */
+/* update the image whenever */
 async function onLoadoutSelect(selected) {
     try {
         const associationElement = document.getElementById('loadout-association');
@@ -90,30 +102,35 @@ async function onLoadoutSelect(selected) {
         descriptionElement.classList.remove('hidden');
 
         const loadoutImageElement = document.getElementById('loadout-img');
+        loadoutImageElement.src = '/static/img/empty.png';
         loadoutImageElement.classList.remove('hidden');
 
         const nameElement = document.getElementById('loadout-name');
         nameElement.innerHTML = '';
         nameElement.classList.remove('hidden');
 
+        // The first class is always the type
         const selectedType = selected.classList[0];
+        
 
         switch (selectedType) {
             case 'perk': {
                 let perkName = selected.getAttribute('data-perk-name');
-                let perkInfo = await getPerkInfo(perkName);
-
-                if (!perkInfo || !perkInfo.icon) {
-                    console.error('Perk info or icon missing:', perkInfo);
+                
+                // if there's nothing, cancel for now
+                // TODO: create a menu that lets the user select a perk
+                if (!perkName) {
+                    return;
                 }
-                let perkAlignment = perkInfo ? perkInfo.alignment : '';
+
+                let perkInfo = await getPerkInfo(perkName);
+                let perkAlignment = perkInfo.alignment;
                 let perkCharacter = perkInfo ? perkInfo.associated_char : '';
                 let perkDescription = perkInfo ? perkInfo.description : '';
                 let perkStatusEffects = perkInfo ? perkInfo.status_effects : '';
                 let perkIcon = perkInfo ? perkInfo.icon : '';
-                let perkRarity = perkInfo && perkInfo.rarity ? perkInfo.rarity : 'Very Rare';
 
-                let perkString = `<h4>${perkRarity} ${perkCharacter} Perk</h4>`;
+                let perkString = `<h4>${perkCharacter} Perk</h4>`;
                 let perkDescriptionString = `<p>${perkDescription}</p>`;
 
                 associationElement.innerHTML = perkString;
@@ -122,23 +139,28 @@ async function onLoadoutSelect(selected) {
                 if (perkIcon) {
                     loadoutImageElement.src = perkIcon;
                 } else {
-                    loadoutImageElement.src = '/static/img/empty.png'; // fallback image
+                    loadoutImageElement.src = '/static/img/empty.png';
+                    console.error('No icon found for ', perkName);
                 }
                 loadoutImageElement.alt = perkName;
-                loadoutImageElement.classList.add('perk', perkRarity.toLowerCase().replace(/\s/g, '-'));
+                loadoutImageElement.classList.add('perk','very-rare');
 
                 nameElement.innerHTML = perkName;
 
-                selected.setAttribute('src', perkIcon);
-                selected.setAttribute('alt', perkName);
-                break;
-            }
-            case 'character': {
-                let characterInfo = getCharacterInfo(selected.innerText);
+                selected.src = perkIcon;
+                selected.alt = perkName;
                 break;
             }
             case 'item': {
                 let itemInfo = getItemInfo(selected.innerText);
+
+                let itemName = itemInfo.name;
+                let itemType = itemInfo.type;
+                let itemDescription = itemInfo.description;
+                let itemRarity = itemInfo.rarity;
+                let itemIcon = itemInfo.icon;
+                
+
                 break;
             }
             case 'addon': {
@@ -177,15 +199,19 @@ function initializeLoadoutSection() {
 
     // Add event listeners to all items, addons, and perks
     for (let i = 0; i < items.length; i++) {
-        items[i].addEventListener('click', () => onLoadoutSelect(items[i]));
+        items[i].addEventListener('click', (event) => onLoadoutSelect(event.currentTarget));
     }
     for (let i = 0; i < addons.length; i++) {
-        addons[i].addEventListener('click', () => onLoadoutSelect(addons[i]));
+        addons[i].addEventListener('click', (event) => onLoadoutSelect(event.currentTarget));
     }
     for (let i = 0; i < perks.length; i++) {
-        perks[i].addEventListener('click', () => onLoadoutSelect(perks[i]));
+        perks[i].addEventListener('click', (event) => onLoadoutSelect(event.currentTarget));
     }
-    offering[0].addEventListener('click', () => onLoadoutSelect(offering[0]));
+    offering[0].addEventListener('click', (event) => onLoadoutSelect(event.currentTarget));
+}
+
+function populatePanel(loadout_type) {
+
 }
 
 testDataFunctionality();
