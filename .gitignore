@@ -5,5 +5,5 @@
 /.idea/
 /.pytest_cache/
 /.vscode/
+/data/out/
 .DS_Store
-/data/temp.tsv

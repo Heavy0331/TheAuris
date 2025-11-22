@@ -129,6 +129,17 @@ class ItemInfo:
     def to_json(self):
         return json.dumps(self.to_dict())
 
+def get_all_items():
+    
+    connection = sqlite3.connect('data/info.db')
+    query = connection.execute('SELECT * FROM items')
+
+    items = query.fetchall()
+
+    for item in items:
+        print(item)
+    
+
 def get_item_info(item, debug=False):
     item_info = ItemInfo()
     item_info.name = item

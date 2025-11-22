@@ -22,8 +22,13 @@ async function getAllAddons() {
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify({ addon: 'ALL' })
-        })
+        });
+
+        return await response.json();
+    } catch (e) {
+        console.error('Error fetching perk:', e);
     }
+}
 
 async function getPerkInfo(perk) {
     try {
@@ -41,7 +46,6 @@ async function getPerkInfo(perk) {
     }
 }
 
-// JSON
 async function getCharacterInfo(character) {
     try {
         const response = await fetch('/character', {
@@ -58,7 +62,6 @@ async function getCharacterInfo(character) {
     }
 }
 
-// JSON
 async function getItemInfo(item) {
     try {
         const response = await fetch('/item', {
@@ -75,44 +78,25 @@ async function getItemInfo(item) {
     }
 }
 
-function testDataFunctionality() {
-    getAddonInfo('Prayer Rope').then(data => {
-        console.log(data);
-    });
-    getPerkInfo('Boon: Exponential').then(data => {
-        console.log(data);
-    });
-    getCharacterInfo('David King').then(data => {
-        console.log(data);
-    });
-    getItemInfo('Anniversary Flashlight').then(data => {
-        console.log(data);
-    })
-}
 
-/* update the image whenever */
 async function onLoadoutSelect(selected) {
+    const associationElement = document.getElementById('loadout-association');
+    associationElement.innerHTML = '';
+    associationElement.classList.remove('hidden');
+
+    const descriptionElement = document.getElementById('loadout-description');
+    descriptionElement.innerHTML = '';
+    descriptionElement.classList.remove('hidden');
+
+    const loadoutImageElement = document.getElementById('loadout-img');
+    loadoutImageElement.src = '/static/img/empty.png';
+    loadoutImageElement.classList.remove('hidden');
+
+    const nameElement = document.getElementById('loadout-name');
+    nameElement.innerHTML = '';
+    nameElement.classList.remove('hidden');
+
     try {
-        const associationElement = document.getElementById('loadout-association');
-        associationElement.innerHTML = '';
-        associationElement.classList.remove('hidden');
-
-        const descriptionElement = document.getElementById('loadout-description');
-        descriptionElement.innerHTML = '';
-        descriptionElement.classList.remove('hidden');
-
-        const loadoutImageElement = document.getElementById('loadout-img');
-        loadoutImageElement.src = '/static/img/empty.png';
-        loadoutImageElement.classList.remove('hidden');
-
-        const nameElement = document.getElementById('loadout-name');
-        nameElement.innerHTML = '';
-        nameElement.classList.remove('hidden');
-
-        // The first class is always the type
-        const selectedType = selected.classList[0];
-        
-
         switch (selectedType) {
             case 'perk': {
                 let perkName = selected.getAttribute('data-perk-name');
@@ -124,7 +108,7 @@ async function onLoadoutSelect(selected) {
                 }
 
                 let perkInfo = await getPerkInfo(perkName);
-                let perkAlignment = perkInfo.alignment;
+                let perkAlignment = perkInfo ? perkInfo.alignment : '';
                 let perkCharacter = perkInfo ? perkInfo.associated_char : '';
                 let perkDescription = perkInfo ? perkInfo.description : '';
                 let perkStatusEffects = perkInfo ? perkInfo.status_effects : '';
@@ -159,6 +143,11 @@ async function onLoadoutSelect(selected) {
                 let itemDescription = itemInfo.description;
                 let itemRarity = itemInfo.rarity;
                 let itemIcon = itemInfo.icon;
+
+                let itemString = `${itemName} (${itemRarity} ${itemType})`
+                let itemDescriptionElement = `<p>${itemDescription}</p>`
+
+                
                 
 
                 break;
@@ -210,9 +199,4 @@ function initializeLoadoutSection() {
     offering[0].addEventListener('click', (event) => onLoadoutSelect(event.currentTarget));
 }
 
-function populatePanel(loadout_type) {
-
-}
-
-testDataFunctionality();
 initializeLoadoutSection();
